@@ -1,0 +1,2608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>البوابة الأكاديمية — يونسي حسين</title>
+  <meta name="description" content="الموقع الأكاديمي المتكامل: السيرة الذاتية، الأبحاث والمنشورات، المقاييس والمحاضرات، التأطير، المدونة العلمية، وأدوات الطلبة التفاعلية." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f6f7f9;
+      --content: #f0f2f6;
+      --card: #ffffff;
+      --sidebar: #f6f7f9;
+      --border: #dfe4ec;
+      --card-border: #e8ecf2;
+      --foreground: #14213d;
+      --muted-foreground: #546277;
+      --placeholder: #8a96a8;
+      --primary: #1b365d;
+      --primary-foreground: #ffffff;
+      --secondary: #e9edf3;
+      --secondary-foreground: #14213d;
+      --accent: #e8eef6;
+      --link: #1f4f8c;
+      --success: #166534;
+      --warning: #a16207;
+      --error: #b91c1c;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f1724;
+        --content: #162033;
+        --card: #141d2e;
+        --sidebar: #0f1724;
+        --border: #25324a;
+        --card-border: #1e2a3f;
+        --foreground: #edf2f9;
+        --muted-foreground: #9fb0c8;
+        --placeholder: #6b7c96;
+        --primary: #6ea8fe;
+        --primary-foreground: #0b1320;
+        --secondary: #1e2a3f;
+        --secondary-foreground: #edf2f9;
+        --accent: #1d2a40;
+        --link: #7db4ff;
+        --success: #4ade80;
+        --warning: #facc15;
+        --error: #f87171;
+      }
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.65;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media print {
+      header, nav, .no-print, #toast, #modal-backdrop { display: none !important; }
+      body { background: #fff !important; color: #111 !important; }
+    }
+    .print-area-only { display: none; }
+    body.printing-cv #app-shell { display: none !important; }
+    body.printing-cv #cv-print-sheet { display: block !important; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen m-0 p-0">
+  <div id="app-shell" class="min-h-screen flex flex-col">
+    <!-- Top Header & Navigation -->
+    <header class="sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)] backdrop-blur">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex items-center justify-between gap-3 py-3">
+          <!-- Brand -->
+          <button id="brand-btn" type="button" class="flex items-center gap-3 text-start min-w-0 focus:outline-none">
+            <img id="header-avatar" src="assets/professor.jpg" alt="Professor Portrait" class="w-9 h-9 rounded-full object-cover border border-[var(--border)] shrink-0" />
+            <div class="min-w-0">
+              <div id="header-name" class="text-sm font-bold text-[var(--foreground)] truncate"></div>
+              <div id="header-univ" class="text-xs text-[var(--muted-foreground)] truncate"></div>
+            </div>
+          </button>
+
+          <!-- Actions -->
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--content)] p-0.5 text-xs" role="group" aria-label="Language switcher">
+              <button type="button" data-lang="ar" class="lang-btn px-2 py-1 rounded-md font-medium transition">ع</button>
+              <button type="button" data-lang="fr" class="lang-btn px-2 py-1 rounded-md font-medium transition">FR</button>
+              <button type="button" data-lang="en" class="lang-btn px-2 py-1 rounded-md font-medium transition">EN</button>
+            </div>
+            <button id="open-customize-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--accent)] text-xs font-medium text-[var(--foreground)] transition">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <span id="customize-btn-label" class="hidden sm:inline"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <nav id="main-nav" class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-2 -mx-1 px-1" aria-label="Primary"></nav>
+      </div>
+    </header>
+
+    <!-- Demo Banner -->
+    <div id="demo-banner" class="hidden bg-[var(--content)] border-b border-[var(--card-border)]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+        <span id="demo-banner-text"></span>
+        <button id="banner-customize-btn" type="button" class="text-[var(--link)] hover:underline font-medium"></button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8"></main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[var(--border)] bg-[var(--card)] mt-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[var(--muted-foreground)]">
+        <div>
+          <span id="footer-name" class="font-semibold text-[var(--foreground)]"></span>
+          <span> · </span>
+          <span id="footer-dept"></span>
+        </div>
+        <div id="footer-note"></div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Printable CV Sheet -->
+  <div id="cv-print-sheet" class="print-area-only p-8 max-w-3xl mx-auto"></div>
+
+  <!-- Reusable Modal -->
+  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div id="modal-panel" class="bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-2xl w-full max-w-2xl max-h-[88vh] flex flex-col shadow-xl overflow-hidden fade-in">
+      <div class="flex items-start justify-between gap-4 px-5 py-4 border-b border-[var(--border)]">
+        <div class="min-w-0">
+          <h3 id="modal-title" class="text-base font-bold text-[var(--foreground)]"></h3>
+          <p id="modal-subtitle" class="text-xs text-[var(--muted-foreground)] mt-0.5 hidden"></p>
+        </div>
+        <button id="modal-close-btn" type="button" class="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--accent)] transition shrink-0" aria-label="Close">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="px-5 py-4 overflow-y-auto text-sm leading-relaxed space-y-4"></div>
+      <div id="modal-footer" class="px-5 py-3 border-t border-[var(--border)] bg-[var(--content)] flex flex-wrap items-center justify-end gap-2 hidden"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-xl bg-[var(--foreground)] text-[var(--background)] text-xs font-medium shadow-lg transition"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const DEFAULT_IMG = 'assets/professor.jpg';
+      const STORAGE_KEYS = {
+        profile: 'acad_portal_profile_v3',
+        lang: 'acad_portal_lang_v1',
+        bookings: 'acad_portal_bookings_v1',
+        bookmarks: 'acad_portal_bookmarks_v1',
+        applications: 'acad_portal_supervision_apps_v1',
+        gpaModules: 'acad_portal_gpa_modules_v2'
+      };
+
+      const DEFAULT_PROFILE = {
+        name: {
+          ar: 'يونسي حسين',
+          fr: 'Younsi Hocine',
+          en: 'Younsi Hocine'
+        },
+        rank: {
+          ar: 'أستاذ محاضر «أ» — إعادة التأهيل بواسطة النشاطات البدنية المكيّفة',
+          fr: 'Maître de Conférences A — Rééducation par les Activités Physiques Adaptées',
+          en: 'Associate Professor (MC A) — Rehabilitation via Adapted Physical Activities'
+        },
+        university: {
+          ar: 'جامعة الجيلالي بونعامة — خميس مليانة',
+          fr: 'Université Djilali Bounaama — Khemis Miliana',
+          en: 'University Djilali Bounaama — Khemis Miliana'
+        },
+        faculty: {
+          ar: 'معهد علوم وتقنيات النشاطات البدنية والرياضية · رئيس قسم النشاط البدني والرياضي',
+          fr: 'ISTAPS · Chef du département d’Activité Physique et Sportive',
+          en: 'ISTAPS · Head of the Department of Physical & Sports Activity'
+        },
+        bio: {
+          ar: 'أستاذ محاضر «أ» ورئيس قسم النشاط البدني والرياضي بمعهد علوم وتقنيات النشاطات البدنية والرياضية بجامعة الجيلالي بونعامة بخميس مليانة، وعضو الفرقة رقم 05 بمخبر الرياضة، الصحة والأداء. أركّز في التدريس والبحث على إعادة التأهيل الحركي والوظيفي عبر النشاطات البدنية المكيّفة وتطوير الصحة واللياقة.',
+          fr: 'Maître de Conférences A et chef du département d’Activité Physique et Sportive à l’ISTAPS (Université Djilali Bounaama de Khemis Miliana), membre de l’équipe n°05 au Laboratoire Sport, Santé et Performance. Mes activités portent sur la rééducation fonctionnelle par les activités physiques adaptées.',
+          en: 'Associate Professor and Head of the Department of Physical & Sports Activity at ISTAPS (University Djilali Bounaama Khemis Miliana), and member of Research Team #05 at the Sport, Health and Performance Laboratory. My work focuses on functional rehabilitation through adapted physical activities.'
+        },
+        email: 'h.younsi@univ-dbkm.dz',
+        office: {
+          ar: 'معهد علوم وتقنيات النشاطات البدنية والرياضية — مكتب رئيس القسم',
+          fr: 'ISTAPS — Bureau du chef de département',
+          en: 'ISTAPS — Department Head Office'
+        },
+        officeHours: {
+          ar: 'تُحدَّد لاحقاً (مثال: الأحد والثلاثاء 10:00 – 12:00)',
+          fr: 'À préciser (ex. Dimanche & Mardi 10h00 – 12h00)',
+          en: 'To be confirmed (e.g. Sun & Tue 10:00 – 12:00)'
+        },
+        scholarUrl: 'https://scholar.google.com',
+        orcidId: '—',
+        researchGateUrl: 'https://www.researchgate.net',
+        linkedinUrl: 'https://www.linkedin.com'
+      };
+
+      const UI = {
+        ar: {
+          demoBanner: 'تم إدراج بياناتك الرسمية وصورتك وبريدك الجامعي؛ وتبقى الأبحاث والمقاييس والمواعيد أمثلة نموذجية قابلة للاستبدال بمحتواك الفعلي.',
+          customize: 'تخصيص البيانات',
+          footerNote: 'بوابة أكاديمية شخصية — مصمّمة للاستخدام الجامعي والطلابي',
+          tabs: {
+            home: 'الرئيسية والسيرة',
+            research: 'الأبحاث والمنشورات',
+            courses: 'المقاييس والإعلانات',
+            supervision: 'التأطير والمذكرات',
+            blog: 'المدونة العلمية',
+            tools: 'أدوات الطلبة'
+          },
+          stats: {
+            pubs: 'بحث منشور',
+            courses: 'مقاييس مدرَّسة',
+            theses: 'مذكرة مؤطَّرة',
+            openTopics: 'مواضيع متاحة'
+          },
+          hero: {
+            copyEmail: 'نسخ البريد',
+            viewCv: 'عرض وطباعة السيرة',
+            bookOffice: 'حجز ساعة مكتبية',
+            officeLabel: 'المكتب',
+            hoursLabel: 'الساعات المكتبية',
+            scholar: 'Google Scholar',
+            orcid: 'ORCID',
+            rg: 'ResearchGate',
+            linkedin: 'LinkedIn'
+          },
+          home: {
+            announcementsTitle: 'آخر إعلانات الطلبة',
+            viewAllAnnouncements: 'عرض كل المقاييس والإعلانات',
+            interestsTitle: 'الاهتمامات البحثية',
+            timelineTitle: 'المسار العلمي والأكاديمي',
+            chartTitle: 'الإنتاج العلمي حسب السنة',
+            quickAccessTitle: 'روابط سريعة'
+          },
+          research: {
+            title: 'الأبحاث والمنشورات العلمية',
+            subtitle: 'تصفح المقالات المحكّمة، أوراق المؤتمرات، والكتب الأكاديمية مع إمكانية عرض الملخص ونسخ الاستشهاد.',
+            searchPlaceholder: 'ابحث بالعنوان أو المؤلفين أو المجلة...',
+            allTypes: 'الكل',
+            allYears: 'كل السنوات',
+            types: { journal: 'مقال مجلة', conference: 'مؤتمر دولي', book: 'كتاب أكاديمي', chapter: 'فصل في كتاب' },
+            abstract: 'عرض الملخص',
+            hideAbstract: 'إخفاء الملخص',
+            cite: 'نسخ الاستشهاد',
+            preview: 'معاينة البطاقة',
+            noResults: 'لا توجد منشورات تطابق البحث الحالي.'
+          },
+          courses: {
+            title: 'المقاييس الدراسية ولوحة الإعلانات',
+            subtitle: 'المحاضرات، سلاسل الأعمال الموجّهة (TD)، التطبيقية (TP)، والامتحانات السابقة مرتّبة حسب المستوى والسداسي.',
+            announcementsHeading: 'لوحة إعلانات الطلبة',
+            allLevels: 'كل المستويات',
+            allSemesters: 'كل السداسيات',
+            levels: { licence: 'ليسانس', master: 'ماستر', doctorat: 'دكتوراه' },
+            semesters: { s1: 'السداسي الأول', s2: 'السداسي الثاني' },
+            coeff: 'المعامل',
+            credits: 'الرصيد',
+            openCourse: 'فتح المحتوى',
+            backToCourses: 'العودة للمقاييس',
+            lectures: 'المحاضرات',
+            td: 'الأعمال الموجّهة (TD)',
+            tp: 'الأعمال التطبيقية (TP)',
+            exams: 'امتحانات وحلول',
+            previewResource: 'معاينة',
+            priorityLabels: { urgent: 'هام', exam: 'امتحان', lecture: 'محاضرة', reminder: 'تذكير' },
+            emptyRes: 'لا توجد ملفات في هذا التصنيف حالياً.'
+          },
+          supervision: {
+            title: 'ركن التأطير والإشراف الأكاديمي',
+            subtitle: 'مواضيع مقترحة لمذكرات التخرج مع إمكانية تقديم طلب إشراف أولي، وأرشيف المذكرات المؤطَّرة سابقاً.',
+            tabProposed: 'مواضيع مقترحة',
+            tabArchive: 'مذكرات مؤطَّرة سابقاً',
+            available: 'متاح',
+            taken: 'محجوز',
+            apply: 'تقديم طلب إشراف',
+            applied: 'تم إرسال الطلب',
+            searchArchive: 'ابحث في عنوان المذكرة أو اسم الطالب...',
+            myAppsTitle: 'طلبات الإشراف المرسلة (محلية)',
+            appForm: {
+              studentName: 'الاسم واللقب',
+              studentEmail: 'البريد الجامعي',
+              level: 'المستوى / التخصص',
+              note: 'نبذة عن اهتمامك بالموضوع أو خبرتك',
+              submit: 'إرسال الطلب',
+              success: 'تم تسجيل طلب الإشراف بنجاح (محفوظ محلياً في المتصفح).'
+            }
+          },
+          blog: {
+            title: 'المدونة العلمية والإرشادات المنهجية',
+            subtitle: 'مقالات تطبيقية تساعد الطلبة والباحثين على إتقان منهجية البحث، الكتابة العلمية، وتحليل البيانات.',
+            allCats: 'الكل',
+            savedOnly: 'المحفوظات',
+            readArticle: 'قراءة المقال',
+            save: 'حفظ',
+            saved: 'محفوظ',
+            minRead: 'دقائق قراءة',
+            noPosts: 'لا توجد مقالات في هذا التصنيف.'
+          },
+          tools: {
+            title: 'أدوات تفاعلية للطلبة',
+            subtitle: 'خدمات يومية مساعدة: حجز موعد خلال الساعات المكتبية، حاسبة المعدل بنظام LMD، واختبارات تدريبية ذاتية.',
+            tabBooking: 'حجز الساعات المكتبية',
+            tabGpa: 'حاسبة المعدل (LMD)',
+            tabQuiz: 'اختبارات تدريبية',
+            booking: {
+              selectSlot: 'اختر اليوم والفترة المتاحة',
+              bookedTag: 'محجوز',
+              name: 'الاسم واللقب',
+              studentId: 'رقم التسجيل',
+              level: 'المستوى الدراسي',
+              purpose: 'الغرض من الموعد',
+              purposes: ['استفسار حول مقياس', 'متابعة مذكرة تخرج', 'مراجعة امتحان', 'استشارة بحثية'],
+              note: 'ملاحظة قصيرة (اختياري)',
+              confirm: 'تأكيد الحجز',
+              listTitle: 'المواعيد المحجوزة',
+              emptyList: 'لا توجد مواعيد محجوزة بعد.',
+              cancel: 'إلغاء',
+              needSlot: 'يرجى اختيار فترة زمنية متاحة وإدخال اسمك.'
+            },
+            gpa: {
+              ratioLabel: 'نسبة التقييم (TD/TP : الامتحان)',
+              addModule: 'إضافة مقياس',
+              reset: 'إعادة البيانات النموذجية',
+              colName: 'اسم المقياس',
+              colCoeff: 'المعامل',
+              colTd: 'TD / TP',
+              colExam: 'الامتحان',
+              colAvg: 'معدل المقياس',
+              avgLabel: 'المعدل الفصلي المرجّح',
+              totalCoeffLabel: 'مجموع المعاملات',
+              statusPass: 'ناجح (السداسي مكتسب)',
+              statusComp: 'دون المعدل (بحاجة للتعويض)',
+              statusFail: 'راسب (يستدعي المراجعة)',
+              remove: 'حذف'
+            },
+            quiz: {
+              chooseQuiz: 'اختر الاختبار التدريبي',
+              question: 'سؤال',
+              of: 'من',
+              next: 'السؤال التالي',
+              finish: 'عرض النتيجة',
+              scoreTitle: 'نتيجتك النهائية',
+              retry: 'إعادة المحاولة',
+              explanation: 'التوضيح'
+            }
+          },
+          customizeModal: {
+            title: 'تخصيص بيانات الأستاذ',
+            subtitle: 'يتم حفظ التغييرات فوراً داخل متصفحك (localStorage) وتحديث كامل الموقع.',
+            nameAr: 'الاسم الكامل (عربي)',
+            nameFr: 'الاسم (فرنسي / لاتيني)',
+            rankAr: 'الرتبة والتخصص',
+            univAr: 'اسم الجامعة',
+            facultyAr: 'الكلية والقسم',
+            email: 'البريد الإلكتروني',
+            officeAr: 'المكتب / الموقع',
+            hoursAr: 'الساعات المكتبية',
+            bioAr: 'نبذة تعريفية مختصرة',
+            save: 'حفظ وتطبيق',
+            reset: 'استعادة التجريبي',
+            savedToast: 'تم تحديث بيانات الموقع بنجاح.'
+          },
+          toasts: {
+            emailCopied: 'تم نسخ البريد الإلكتروني.',
+            citeCopied: 'تم نسخ الاستشهاد.',
+            savedBookmark: 'أُضيف المقال إلى المحفوظات.',
+            removedBookmark: 'أُزيل المقال من المحفوظات.',
+            bookingDone: 'تم تأكيد حجز الموعد بنجاح.',
+            bookingCanceled: 'تم إلغاء الموعد.'
+          },
+          cv: {
+            printBtn: 'طباعة / حفظ كـ PDF',
+            degrees: 'الشهادات العلمية',
+            experience: 'المسار المهني',
+            publications: 'أبرز المنشورات',
+            contact: 'معلومات التواصل'
+          }
+        },
+        fr: {
+          demoBanner: 'Vos informations officielles sont renseignées ; les publications, cours et horaires restent des exemples à compléter.',
+          customize: 'Personnaliser',
+          footerNote: 'Portail académique personnel — conçu pour l’université et les étudiants',
+          tabs: {
+            home: 'Accueil & CV',
+            research: 'Publications',
+            courses: 'Cours & Annonces',
+            supervision: 'Encadrement',
+            blog: 'Blog Scientifique',
+            tools: 'Outils Étudiants'
+          },
+          stats: {
+            pubs: 'Publications',
+            courses: 'Modules enseignés',
+            theses: 'Mémoires encadrés',
+            openTopics: 'Sujets ouverts'
+          },
+          hero: {
+            copyEmail: 'Copier l’e-mail',
+            viewCv: 'Voir & imprimer le CV',
+            bookOffice: 'Réserver un créneau',
+            officeLabel: 'Bureau',
+            hoursLabel: 'Permanences',
+            scholar: 'Google Scholar',
+            orcid: 'ORCID',
+            rg: 'ResearchGate',
+            linkedin: 'LinkedIn'
+          },
+          home: {
+            announcementsTitle: 'Dernières annonces',
+            viewAllAnnouncements: 'Voir tous les cours et annonces',
+            interestsTitle: 'Axes de recherche',
+            timelineTitle: 'Parcours académique',
+            chartTitle: 'Publications par année',
+            quickAccessTitle: 'Accès rapides'
+          },
+          research: {
+            title: 'Recherche & Publications',
+            subtitle: 'Consultez les articles de revues, conférences internationales et ouvrages avec résumé et citation.',
+            searchPlaceholder: 'Rechercher par titre, auteur ou revue...',
+            allTypes: 'Tous',
+            allYears: 'Toutes années',
+            types: { journal: 'Article', conference: 'Conférence', book: 'Ouvrage', chapter: 'Chapitre' },
+            abstract: 'Voir le résumé',
+            hideAbstract: 'Masquer le résumé',
+            cite: 'Citer',
+            preview: 'Aperçu',
+            noResults: 'Aucune publication ne correspond à votre recherche.'
+          },
+          courses: {
+            title: 'Modules & Tableau d’annonces',
+            subtitle: 'Cours magistraux, fiches TD, TP et examens corrigés classés par niveau et semestre.',
+            announcementsHeading: 'Annonces aux étudiants',
+            allLevels: 'Tous niveaux',
+            allSemesters: 'Tous semestres',
+            levels: { licence: 'Licence', master: 'Master', doctorat: 'Doctorat' },
+            semesters: { s1: 'Semestre 1', s2: 'Semestre 2' },
+            coeff: 'Coeff',
+            credits: 'Crédits',
+            openCourse: 'Ouvrir',
+            backToCourses: 'Retour aux modules',
+            lectures: 'Cours (PDF)',
+            td: 'Travaux Dirigés (TD)',
+            tp: 'Travaux Pratiques (TP)',
+            exams: 'Examens & Corrigés',
+            previewResource: 'Aperçu',
+            priorityLabels: { urgent: 'Urgent', exam: 'Examen', lecture: 'Cours', reminder: 'Rappel' },
+            emptyRes: 'Aucune ressource dans cette catégorie.'
+          },
+          supervision: {
+            title: 'Encadrement & Mémoires',
+            subtitle: 'Sujets proposés avec dépôt de demande d’encadrement et archive des travaux soutenus.',
+            tabProposed: 'Sujets proposés',
+            tabArchive: 'Mémoires soutenus',
+            available: 'Disponible',
+            taken: 'Attribué',
+            apply: 'Postuler',
+            applied: 'Demande envoyée',
+            searchArchive: 'Rechercher par titre ou étudiant...',
+            myAppsTitle: 'Demandes envoyées (local)',
+            appForm: {
+              studentName: 'Nom et prénom',
+              studentEmail: 'E-mail universitaire',
+              level: 'Niveau / Spécialité',
+              note: 'Motivation ou expérience pertinente',
+              submit: 'Envoyer la demande',
+              success: 'Demande enregistrée avec succès (stockage local).'
+            }
+          },
+          blog: {
+            title: 'Blog Scientifique & Méthodologie',
+            subtitle: 'Guides pratiques sur la méthodologie de recherche, LaTeX, statistiques et rédaction scientifique.',
+            allCats: 'Tous',
+            savedOnly: 'Enregistrés',
+            readArticle: 'Lire l’article',
+            save: 'Enregistrer',
+            saved: 'Enregistré',
+            minRead: 'min de lecture',
+            noPosts: 'Aucun article dans cette catégorie.'
+          },
+          tools: {
+            title: 'Outils Interactifs Étudiants',
+            subtitle: 'Réservation de permanence, calculatrice de moyenne LMD et quiz d’auto-évaluation.',
+            tabBooking: 'Permanences',
+            tabGpa: 'Calculateur LMD',
+            tabQuiz: 'Quiz d’entraînement',
+            booking: {
+              selectSlot: 'Choisissez un créneau disponible',
+              bookedTag: 'Réservé',
+              name: 'Nom et prénom',
+              studentId: 'Matricule',
+              level: 'Niveau',
+              purpose: 'Objet du rendez-vous',
+              purposes: ['Question de cours', 'Suivi de mémoire', 'Consultation d’examen', 'Conseil recherche'],
+              note: 'Remarque courte (optionnel)',
+              confirm: 'Confirmer',
+              listTitle: 'Rendez-vous réservés',
+              emptyList: 'Aucun rendez-vous réservé.',
+              cancel: 'Annuler',
+              needSlot: 'Veuillez choisir un créneau libre et saisir votre nom.'
+            },
+            gpa: {
+              ratioLabel: 'Pondération (TD/TP : Examen)',
+              addModule: 'Ajouter module',
+              reset: 'Réinitialiser',
+              colName: 'Module',
+              colCoeff: 'Coeff',
+              colTd: 'TD / TP',
+              colExam: 'Examen',
+              colAvg: 'Moyenne',
+              avgLabel: 'Moyenne semestrielle',
+              totalCoeffLabel: 'Total coefficients',
+              statusPass: 'Admis (Semestre validé)',
+              statusComp: 'En dessous de 10 (compensation possible)',
+              statusFail: 'Ajourné (révision requise)',
+              remove: 'Supprimer'
+            },
+            quiz: {
+              chooseQuiz: 'Choisissez un quiz',
+              question: 'Question',
+              of: 'sur',
+              next: 'Suivant',
+              finish: 'Voir le score',
+              scoreTitle: 'Score final',
+              retry: 'Recommencer',
+              explanation: 'Explication'
+            }
+          },
+          customizeModal: {
+            title: 'Personnaliser le profil',
+            subtitle: 'Les modifications sont sauvegardées localement dans votre navigateur.',
+            nameAr: 'Nom complet (Arabe)',
+            nameFr: 'Nom complet (Français / Latin)',
+            rankAr: 'Grade et spécialité (AR)',
+            univAr: 'Université (AR)',
+            facultyAr: 'Faculté et département (AR)',
+            email: 'E-mail professionnel',
+            officeAr: 'Bureau (AR)',
+            hoursAr: 'Heures de permanence (AR)',
+            bioAr: 'Courte biographie (AR)',
+            save: 'Enregistrer',
+            reset: 'Réinitialiser',
+            savedToast: 'Profil mis à jour avec succès.'
+          },
+          toasts: {
+            emailCopied: 'E-mail copié dans le presse-papiers.',
+            citeCopied: 'Citation copiée.',
+            savedBookmark: 'Article ajouté aux favoris.',
+            removedBookmark: 'Article retiré des favoris.',
+            bookingDone: 'Rendez-vous confirmé.',
+            bookingCanceled: 'Rendez-vous annulé.'
+          },
+          cv: {
+            printBtn: 'Imprimer / Enregistrer PDF',
+            degrees: 'Diplômes',
+            experience: 'Parcours professionnel',
+            publications: 'Publications sélectionnées',
+            contact: 'Contact'
+          }
+        },
+        en: {
+          demoBanner: 'Your official details are applied; publications, courses, and schedule entries remain samples ready to replace.',
+          customize: 'Customize',
+          footerNote: 'Personal academic portal — built for teaching, research, and students',
+          tabs: {
+            home: 'Profile & CV',
+            research: 'Publications',
+            courses: 'Courses & News',
+            supervision: 'Supervision',
+            blog: 'Blog & Guides',
+            tools: 'Student Tools'
+          },
+          stats: {
+            pubs: 'Publications',
+            courses: 'Active Courses',
+            theses: 'Theses Supervised',
+            openTopics: 'Open Topics'
+          },
+          hero: {
+            copyEmail: 'Copy email',
+            viewCv: 'View & print CV',
+            bookOffice: 'Book office hour',
+            officeLabel: 'Office',
+            hoursLabel: 'Office Hours',
+            scholar: 'Google Scholar',
+            orcid: 'ORCID',
+            rg: 'ResearchGate',
+            linkedin: 'LinkedIn'
+          },
+          home: {
+            announcementsTitle: 'Latest Student Announcements',
+            viewAllAnnouncements: 'View all courses & announcements',
+            interestsTitle: 'Research Interests',
+            timelineTitle: 'Academic Career',
+            chartTitle: 'Publications per Year',
+            quickAccessTitle: 'Quick Links'
+          },
+          research: {
+            title: 'Research & Publications',
+            subtitle: 'Browse peer-reviewed journal articles, conference papers, and books with abstracts and instant citations.',
+            searchPlaceholder: 'Search by title, author, or venue...',
+            allTypes: 'All',
+            allYears: 'All years',
+            types: { journal: 'Journal', conference: 'Conference', book: 'Book', chapter: 'Chapter' },
+            abstract: 'Show abstract',
+            hideAbstract: 'Hide abstract',
+            cite: 'Cite',
+            preview: 'Details',
+            noResults: 'No publications match your search.'
+          },
+          courses: {
+            title: 'Courses & Noticeboard',
+            subtitle: 'Lectures, tutorial sheets (TD), lab guides (TP), and past exams organized by degree level and semester.',
+            announcementsHeading: 'Student Noticeboard',
+            allLevels: 'All levels',
+            allSemesters: 'All semesters',
+            levels: { licence: 'Bachelor', master: 'Master', doctorat: 'PhD' },
+            semesters: { s1: 'Semester 1', s2: 'Semester 2' },
+            coeff: 'Coeff',
+            credits: 'Credits',
+            openCourse: 'Open materials',
+            backToCourses: 'Back to courses',
+            lectures: 'Lectures (PDF)',
+            td: 'Tutorials (TD)',
+            tp: 'Labs (TP)',
+            exams: 'Past Exams & Keys',
+            previewResource: 'Preview',
+            priorityLabels: { urgent: 'Important', exam: 'Exam', lecture: 'Lecture', reminder: 'Reminder' },
+            emptyRes: 'No resources in this section yet.'
+          },
+          supervision: {
+            title: 'Academic Supervision & Theses',
+            subtitle: 'Proposed graduation thesis topics with request submission, plus an archive of completed supervisions.',
+            tabProposed: 'Proposed Topics',
+            tabArchive: 'Completed Theses',
+            available: 'Available',
+            taken: 'Assigned',
+            apply: 'Request Supervision',
+            applied: 'Requested',
+            searchArchive: 'Search thesis title or student name...',
+            myAppsTitle: 'Submitted Requests (local)',
+            appForm: {
+              studentName: 'Full name',
+              studentEmail: 'University email',
+              level: 'Level / Track',
+              note: 'Brief interest or relevant background',
+              submit: 'Submit request',
+              success: 'Supervision request saved locally in your browser.'
+            }
+          },
+          blog: {
+            title: 'Scientific Blog & Methodology Guides',
+            subtitle: 'Practical articles helping students master research methodology, LaTeX, statistics, and academic writing.',
+            allCats: 'All',
+            savedOnly: 'Saved',
+            readArticle: 'Read article',
+            save: 'Save',
+            saved: 'Saved',
+            minRead: 'min read',
+            noPosts: 'No articles in this category.'
+          },
+          tools: {
+            title: 'Interactive Student Tools',
+            subtitle: 'Day-to-day utilities: office hour booking, LMD weighted GPA calculator, and self-assessment quizzes.',
+            tabBooking: 'Office Hours',
+            tabGpa: 'GPA Calculator',
+            tabQuiz: 'Practice Quiz',
+            booking: {
+              selectSlot: 'Select an available slot',
+              bookedTag: 'Booked',
+              name: 'Full name',
+              studentId: 'Student ID',
+              level: 'Academic level',
+              purpose: 'Purpose',
+              purposes: ['Course question', 'Thesis supervision', 'Exam review', 'Research advice'],
+              note: 'Short note (optional)',
+              confirm: 'Confirm booking',
+              listTitle: 'Booked Appointments',
+              emptyList: 'No appointments booked yet.',
+              cancel: 'Cancel',
+              needSlot: 'Please pick an available slot and enter your name.'
+            },
+            gpa: {
+              ratioLabel: 'Weighting (TD/TP : Exam)',
+              addModule: 'Add module',
+              reset: 'Reset sample',
+              colName: 'Module',
+              colCoeff: 'Coeff',
+              colTd: 'TD / TP',
+              colExam: 'Exam',
+              colAvg: 'Module Avg',
+              avgLabel: 'Weighted Semester Average',
+              totalCoeffLabel: 'Total Coefficients',
+              statusPass: 'Pass (Semester Validated)',
+              statusComp: 'Below 10 (eligible for compensation)',
+              statusFail: 'Fail (needs retake)',
+              remove: 'Remove'
+            },
+            quiz: {
+              chooseQuiz: 'Choose a practice quiz',
+              question: 'Question',
+              of: 'of',
+              next: 'Next question',
+              finish: 'View score',
+              scoreTitle: 'Final Score',
+              retry: 'Try again',
+              explanation: 'Explanation'
+            }
+          },
+          customizeModal: {
+            title: 'Customize Professor Profile',
+            subtitle: 'Changes save immediately to your browser (localStorage) and update the entire site.',
+            nameAr: 'Full Name (Arabic)',
+            nameFr: 'Full Name (French / Latin)',
+            rankAr: 'Title & Specialty (AR)',
+            univAr: 'University (AR)',
+            facultyAr: 'Faculty & Department (AR)',
+            email: 'Email address',
+            officeAr: 'Office Location (AR)',
+            hoursAr: 'Office Hours (AR)',
+            bioAr: 'Short Bio (AR)',
+            save: 'Save & Apply',
+            reset: 'Reset defaults',
+            savedToast: 'Profile updated successfully.'
+          },
+          toasts: {
+            emailCopied: 'Email copied to clipboard.',
+            citeCopied: 'Citation copied.',
+            savedBookmark: 'Article saved to bookmarks.',
+            removedBookmark: 'Article removed from bookmarks.',
+            bookingDone: 'Appointment confirmed.',
+            bookingCanceled: 'Appointment canceled.'
+          },
+          cv: {
+            printBtn: 'Print / Save PDF',
+            degrees: 'Education',
+            experience: 'Experience',
+            publications: 'Selected Publications',
+            contact: 'Contact'
+          }
+        }
+      };
+
+      // --- Academic Data (Multilingual AR / FR / EN — STAPS / APA Domain) ---
+      const INTERESTS = {
+        ar: ['إعادة التأهيل الحركي والوظيفي', 'النشاط البدني المكيّف (APA)', 'الرياضة والصحة والأداء', 'فسيولوجيا الجهد والتمرين', 'الوقاية من الإصابات الرياضية'],
+        fr: ['Rééducation motrice & fonctionnelle', 'Activités physiques adaptées (APA)', 'Sport, santé et performance', 'Physiologie de l’exercice', 'Prévention des blessures'],
+        en: ['Motor & Functional Rehabilitation', 'Adapted Physical Activity (APA)', 'Sport, Health & Performance', 'Exercise Physiology', 'Sports Injury Prevention']
+      };
+
+      const TIMELINE = [
+        {
+          period: 'حالياً',
+          kind: 'exp',
+          title: { ar: 'رئيس قسم النشاط البدني والرياضي', fr: 'Chef du département d’Activité Physique et Sportive', en: 'Head of Department of Physical & Sports Activity' },
+          place: { ar: 'معهد علوم وتقنيات النشاطات البدنية والرياضية، جامعة الجيلالي بونعامة بخميس مليانة', fr: 'ISTAPS, Université Djilali Bounaama — Khemis Miliana', en: 'ISTAPS, University Djilali Bounaama — Khemis Miliana' }
+        },
+        {
+          period: 'حالياً',
+          kind: 'exp',
+          title: { ar: 'عضو الفرقة البحثية رقم 05', fr: 'Membre de l’équipe de recherche n°05', en: 'Member of Research Team #05' },
+          place: { ar: 'مخبر الرياضة، الصحة والأداء — جامعة الجيلالي بونعامة بخميس مليانة', fr: 'Laboratoire Sport, Santé et Performance — Khemis Miliana', en: 'Sport, Health and Performance Lab — Khemis Miliana' }
+        },
+        {
+          period: 'الرتبة الحالية',
+          kind: 'exp',
+          title: { ar: 'أستاذ محاضر قسم «أ»', fr: 'Maître de Conférences Classe A', en: 'Associate Professor (Class A)' },
+          place: { ar: 'تخصص إعادة التأهيل بواسطة النشاطات البدنية المكيّفة', fr: 'Spécialité : Rééducation par les APA', en: 'Specialty: Rehabilitation via Adapted Physical Activities' }
+        },
+        {
+          period: 'تُضاف السنة',
+          kind: 'deg',
+          title: { ar: 'شهادة الدكتوراه والتأهيل الجامعي (نموذج)', fr: 'Doctorat & Habilitation Universitaire (à compléter)', en: 'PhD & Habilitation (to be updated)' },
+          place: { ar: 'أرسل السنوات والمؤسسة المانحة لإدراجها هنا', fr: 'Communiquez les années et universités pour mise à jour', en: 'Share years and institutions to update this entry' }
+        }
+      ];
+
+      const PUBLICATIONS = [
+        {
+          id: 'p1', year: 2026, type: 'journal',
+          title: {
+            ar: 'نموذج مقال علمي: أثر برنامج نشاط بدني مكيّف على التوازن الحركي وجودة الحياة',
+            fr: 'Modèle d’article : Effet d’un programme APA sur l’équilibre moteur',
+            en: 'Sample Article: Impact of an Adapted Physical Activity Program on Balance'
+          },
+          authors: 'بيانات نموذجية — تُستبدل بمنشوراتك الفعلية',
+          venue: 'مخبر الرياضة، الصحة والأداء (نموذج مجلة علمية)',
+          doi: 'DOI: يُضاف لاحقاً',
+          abstract: {
+            ar: 'بطاقة نموذجية تُظهر طريقة عرض ملخص المقال والنتائج الرئيسية في موقعك. أرسل قائمة منشوراتك الفعلية لاستبدال هذه الأمثلة.',
+            fr: 'Fiche modèle illustrant l’affichage d’un résumé scientifique. Envoyez vos publications réelles pour les remplacer.',
+            en: 'Sample card illustrating how abstracts display on your site. Send your real publications to replace these placeholders.'
+          }
+        },
+        {
+          id: 'p2', year: 2025, type: 'conference',
+          title: {
+            ar: 'نموذج مداخلة مؤتمر: بروتوكولات إعادة التأهيل الحركي المكيّفة بعد الإصابات الرياضية',
+            fr: 'Modèle de conférence : Protocoles de rééducation adaptée post-blessure',
+            en: 'Sample Conference Paper: Post-Injury Adapted Rehabilitation Protocols'
+          },
+          authors: 'بيانات نموذجية — تُستبدل بمنشوراتك الفعلية',
+          venue: 'ملتقى دولي في علوم الرياضة والصحة (نموذج)',
+          doi: 'رابط / مرجع: يُضاف لاحقاً',
+          abstract: {
+            ar: 'نموذج لعرض أوراق الملتقيات الوطنية والدولية مع إمكانية البحث حسب السنة والنوع ونسخ الاستشهاد بصيغة APA أو BibTeX.',
+            fr: 'Modèle pour les communications de colloques avec filtrage et citation rapide APA/BibTeX.',
+            en: 'Template for national and international conference papers with year filtering and APA/BibTeX citation copy.'
+          }
+        },
+        {
+          id: 'p3', year: 2025, type: 'book',
+          title: {
+            ar: 'نموذج مطبوعة / كتاب بيداغوجي: أسس النشاط البدني المكيّف وإعادة التأهيل الوظيفي',
+            fr: 'Modèle de polycopié / ouvrage : Fondements des APA et rééducation',
+            en: 'Sample Textbook: Foundations of Adapted Physical Activity & Rehabilitation'
+          },
+          authors: 'بيانات نموذجية — تُستبدل بمنشوراتك الفعلية',
+          venue: { ar: 'مطبوعة بيداغوجية جامعية (نموذج)', fr: 'Polycopié pédagogique universitaire (modèle)', en: 'University Pedagogical Monograph (sample)' },
+          doi: 'ISBN: يُضاف لاحقاً',
+          abstract: {
+            ar: 'يمكنك هنا إدراج كتبك أو مطبوعاتك البيداغوجية الموجّهة لطلبة الليسانس والماستر مع وصف موجز لمحتواها.',
+            fr: 'Présentez ici vos ouvrages et polycopiés destinés aux étudiants de Licence et Master.',
+            en: 'Showcase your published textbooks or lecture monographs for undergraduate and Master’s students.'
+          }
+        },
+        {
+          id: 'p4', year: 2024, type: 'journal',
+          title: {
+            ar: 'نموذج مقال علمي: دور النشاط البدني المعتدل في الوقاية من آلام أسفل الظهر المزمنة',
+            fr: 'Modèle d’article : Activité physique adaptée et lombalgie chronique',
+            en: 'Sample Article: Adapted Exercise in Managing Chronic Low Back Pain'
+          },
+          authors: 'بيانات نموذجية — تُستبدل بمنشوراتك الفعلية',
+          venue: 'مجلة علوم وتقنيات النشاطات البدنية والرياضية (نموذج)',
+          doi: 'DOI: يُضاف لاحقاً',
+          abstract: {
+            ar: 'نموذج لبطاقة مقال محكّم جاهزة للاستبدال ببيانات المقال الفعلي (العنوان، المجلة، السنة، رقم DOI والملخص).',
+            fr: 'Exemple de carte article prête à recevoir vos métadonnées réelles et votre DOI.',
+            en: 'Sample peer-reviewed article entry ready to be updated with your real metadata and DOI.'
+          }
+        }
+      ];
+
+      const PUB_CHART = [
+        { year: '2021', count: 1 },
+        { year: '2022', count: 2 },
+        { year: '2023', count: 2 },
+        { year: '2024', count: 3 },
+        { year: '2025', count: 4 },
+        { year: '2026', count: 2 }
+      ];
+
+      const ANNOUNCEMENTS = [
+        {
+          id: 'a1', priority: 'urgent', date: '2026-12-20',
+          title: {
+            ar: 'إعلان نموذجي: مواعيد إيداع مقترحات مذكرات الماستر 2 (قسم النشاط البدني والرياضي)',
+            fr: 'Annonce modèle : Dépôt des fiches de mémoires Master 2',
+            en: 'Sample Notice: Master 2 Thesis Proposal Submission Dates'
+          },
+          body: {
+            ar: 'يُرجى من طلبة الماستر 2 الاطلاع على المواضيع المقترحة في ركن التأطير وإرسال طلباتهم الأولية مع تحديد الثنائي والعنوان المفضّل.',
+            fr: 'Les étudiants de Master 2 sont invités à consulter les sujets proposés dans l’onglet Encadrement.',
+            en: 'Master 2 students are invited to review the proposed topics in the Supervision tab and submit preliminary requests.'
+          }
+        },
+        {
+          id: 'a2', priority: 'lecture', date: '2026-12-18',
+          title: {
+            ar: 'إعلان نموذجي: نشر محاضرة مبادئ إعادة التأهيل الحركي (TD/TP)',
+            fr: 'Annonce modèle : Publication du cours de rééducation motrice',
+            en: 'Sample Notice: Motor Rehabilitation Lecture & Lab Sheet Posted'
+          },
+          body: {
+            ar: 'المحاضرة متوفرة ضمن تبويب المقاييس الدراسية؛ يُنصح بمراجعة بروتوكول التقييم الوظيفي قبل الحصة التطبيقية.',
+            fr: 'Le support est disponible dans la rubrique Cours ; merci de relire le protocole d’évaluation avant le TP.',
+            en: 'The handout is posted under Courses; please review the functional assessment protocol before the lab session.'
+          }
+        },
+        {
+          id: 'a3', priority: 'exam', date: '2026-12-15',
+          title: {
+            ar: 'إعلان نموذجي: تذكير بالتحضير لاختبار السداسي الأول',
+            fr: 'Annonce modèle : Rappel de préparation aux examens du S1',
+            en: 'Sample Notice: First Semester Exam Preparation Reminder'
+          },
+          body: {
+            ar: 'يمكن للطلبة استخدام الاختبارات التدريبية الذاتية وحاسبة المعدل بنظام LMD داخل قسم «أدوات الطلبة» للتدريب والتخطيط.',
+            fr: 'Utilisez les quiz d’entraînement et la calculatrice LMD dans l’onglet Outils Étudiants.',
+            en: 'Students can use the practice quizzes and LMD GPA calculator inside the Student Tools tab.'
+          }
+        }
+      ];
+
+      const COURSES = [
+        {
+          id: 'c1', code: 'APA-201', level: 'licence', semester: 's1', coeff: 3, credits: 5,
+          schedule: { ar: 'الإثنين 09:00 · القاعة (تُحدّد لاحقاً)', fr: 'Lundi 09h00 · Salle à préciser', en: 'Mon 09:00 · Room TBD' },
+          title: {
+            ar: 'أسس النشاط البدني المكيّف وإعادة التأهيل',
+            fr: 'Fondements des APA et de la rééducation',
+            en: 'Foundations of Adapted Physical Activity & Rehabilitation'
+          },
+          summary: {
+            ar: 'مدخل بيداغوجي لتكييف الأنشطة البدنية حسب نوع الإعاقة أو الحالة الصحية، ومبادئ التخطيط للبرنامج التأهيلي الآمن.',
+            fr: 'Introduction à l’adaptation des activités physiques selon les besoins spécifiques et à la planification sécurisée.',
+            en: 'Introduction to adapting physical activities to specific populations and designing safe rehabilitation plans.'
+          },
+          resources: {
+            lectures: [
+              { title: { ar: 'المحاضرة 01: مفاهيم النشاط البدني المكيّف وأهدافه التأهيلية', fr: 'Cours 01 : Concepts et objectifs des APA', en: 'Lecture 01: Concepts & Goals of APA' }, info: 'PDF · نموذج', outline: { ar: 'التعريف، الفئات المستهدفة، مبادئ التدرّج والأمان، والفارق بين النشاط الترفيهي والتأهيلي المكيّف.', fr: 'Définitions, publics cibles, progressivité, sécurité et finalités thérapeutiques.', en: 'Definitions, target populations, progression, safety, and therapeutic goals.' } },
+              { title: { ar: 'المحاضرة 02: التقييم الوظيفي المبدئي قبل البرنامج التأهيلي', fr: 'Cours 02 : Évaluation fonctionnelle initiale', en: 'Lecture 02: Initial Functional Assessment' }, info: 'PDF · نموذج', outline: { ar: 'اختبارات المرونة، التوازن، القوة العضلية الوظيفية، وتحديد موانع الممارسة البدنية.', fr: 'Tests de mobilité, équilibre, force fonctionnelle et contre-indications.', en: 'Mobility, balance, functional strength testing, and medical contraindications.' } }
+            ],
+            td: [
+              { title: { ar: 'سلسلة TD 01: دراسة حالة — تكييف حصة بدنية', fr: 'TD 01 : Étude de cas d’adaptation de séance', en: 'TD 01: Session Adaptation Case Study' }, info: 'PDF · 3 حالات', outline: { ar: 'تحليل 3 حالات تطبيقية واقتراح تعديلات في الشدة والحجم والوسائل المستخدمة.', fr: 'Analyse de 3 cas pratiques avec ajustement de l’intensité et du matériel.', en: 'Analyzing 3 case scenarios with tailored intensity, volume, and equipment changes.' } }
+            ],
+            tp: [
+              { title: { ar: 'ورقة TP 01: قياس التوازن والمدى الحركي', fr: 'TP 01 : Mesure de l’équilibre et amplitude', en: 'TP 01: Balance & Range-of-Motion Lab' }, info: 'بطاقة تطبيقية', outline: { ar: 'تطبيق عملي لاختبارات التوازن الثابت والمتحرك وتسجيل النتائج في شبكة التقييم.', fr: 'Protocole pratique de tests d’équilibre statique et dynamique.', en: 'Hands-on protocol for static and dynamic balance testing and scoring sheets.' } }
+            ],
+            exams: [
+              { title: { ar: 'نموذج امتحان السداسي الأول مع عناصر الإجابة', fr: 'Modèle d’examen S1 avec corrigé', en: 'Sample S1 Exam & Rubric' }, info: 'PDF · 90 دقيقة', outline: { ar: 'أسئلة نظرية حول مبادئ التكييف + تمرين تطبيقي لتخطيط حصة تأهيلية متكاملة.', fr: 'Questions conceptuelles + conception d’une séance adaptée.', en: 'Conceptual questions plus designing a structured adapted session.' } }
+            ]
+          }
+        },
+        {
+          id: 'c2', code: 'PHY-302', level: 'master', semester: 's1', coeff: 3, credits: 5,
+          schedule: { ar: 'الثلاثاء 10:30 · القاعة (تُحدّد لاحقاً)', fr: 'Mardi 10h30 · Salle à préciser', en: 'Tue 10:30 · Room TBD' },
+          title: {
+            ar: 'فسيولوجيا الجهد والتأهيل الصحي',
+            fr: 'Physiologie de l’exercice et reconditionnement',
+            en: 'Exercise Physiology & Health Reconditioning'
+          },
+          summary: {
+            ar: 'استجابات الجهازين الدوري والتنفسي والعضلي للجهد البدني، وضبط شدة التمرين لدى الحالات الخاصة والمزمنة.',
+            fr: 'Réponses cardio-respiratoires et musculaires à l’effort et calibration de l’intensité.',
+            en: 'Cardiorespiratory and muscular responses to exercise and safe intensity prescription.'
+          },
+          resources: {
+            lectures: [
+              { title: { ar: 'المحاضرة 01: التكيّف القلبي التنفسي أثناء التأهيل الهوائي', fr: 'Cours 01 : Adaptation cardio-respiratoire', en: 'Lecture 01: Cardiorespiratory Adaptation' }, info: 'PDF · نموذج', outline: { ar: 'معدل النبض المستهدف، عتبات الجهد، ومراقبة الإحساس بالمجهود (مقياس Borg).', fr: 'Fréquence cardiaque cible, seuils d’effort et échelle de Borg.', en: 'Target heart rate zones, effort thresholds, and Borg RPE monitoring.' } }
+            ],
+            td: [
+              { title: { ar: 'سلسلة TD 01: حساب مناطق الشدة التدريبية', fr: 'TD 01 : Calcul des zones d’intensité', en: 'TD 01: Calculating Training Intensity Zones' }, info: 'PDF · 4 تمارين', outline: { ar: 'تطبيق صيغة كارفونين (Karvonen) لضبط الحمل التأهيلي حسب السن والنبض أثناء الراحة.', fr: 'Application de la formule de Karvonen pour calibrer la charge.', en: 'Applying the Karvonen formula to calibrate safe training loads.' } }
+            ],
+            tp: [],
+            exams: []
+          }
+        },
+        {
+          id: 'c3', code: 'MTH-401', level: 'master', semester: 's2', coeff: 2, credits: 4,
+          schedule: { ar: 'الأربعاء 13:30 · القاعة (تُحدّد لاحقاً)', fr: 'Mercredi 13h30 · Salle à préciser', en: 'Wed 13:30 · Room TBD' },
+          title: {
+            ar: 'منهجية البحث العلمي في علوم وتقنيات الرياضة',
+            fr: 'Méthodologie de recherche en STAPS',
+            en: 'Research Methodology in Sports Sciences'
+          },
+          summary: {
+            ar: 'بناء البروتوكول التجريبي (الاختبار القبلي والبعدي)، اختيار العيّنة، والأدوات الإحصائية المناسبة لمذكرات STAPS.',
+            fr: 'Construction du protocole expérimental (pré-test / post-test), échantillonnage et statistiques.',
+            en: 'Experimental pre/post-test design, sampling, and applied statistics for sports science theses.'
+          },
+          resources: {
+            lectures: [
+              { title: { ar: 'المحاضرة 01: التصميم التجريبي والاختبار القبلي والبعدي', fr: 'Cours 01 : Protocole pré-test / post-test', en: 'Lecture 01: Pre/Post Experimental Design' }, info: 'PDF · نموذج', outline: { ar: 'تحديد المجموعة التجريبية والضابطة، المتغيرات المستقلة والتابعة، وضبط شروط القياس.', fr: 'Groupes expérimental et témoin, variables et fidélité des mesures.', en: 'Experimental vs. control groups, variables, and measurement reliability.' } }
+            ],
+            td: [], tp: [], exams: []
+          }
+        },
+        {
+          id: 'c4', code: 'DOC-501', level: 'doctorat', semester: 's2', coeff: 2, credits: 4,
+          schedule: { ar: 'الخميس 14:00 · مخبر الرياضة الصحة والأداء', fr: 'Jeudi 14h00 · Labo Sport, Santé et Performance', en: 'Thu 14:00 · Sport, Health & Performance Lab' },
+          title: {
+            ar: 'ندوة بحثية: مستجدات إعادة التأهيل والنشاطات البدنية المكيّفة',
+            fr: 'Séminaire doctoral : Actualités en APA et rééducation',
+            en: 'Doctoral Seminar: Advances in APA & Rehabilitation'
+          },
+          summary: {
+            ar: 'حلقة نقاش علمية لطلبة الدكتوراه ضمن الفرقة البحثية رقم 05 بمخبر الرياضة، الصحة والأداء.',
+            fr: 'Séminaire scientifique dédié aux doctorants de l’équipe n°05 (Laboratoire Sport, Santé et Performance).',
+            en: 'Scientific seminar for PhD researchers within Team #05 at the Sport, Health & Performance Lab.'
+          },
+          resources: {
+            lectures: [
+              { title: { ar: 'ورقة توجيهية: قراءة نقدية للأوراق العلمية المحكّمة', fr: 'Guide de lecture critique d’articles', en: 'Critical Appraisal Seminar Guide' }, info: 'PDF · نموذج', outline: { ar: 'معايير تقييم جودة البروتوكولات السريرية والرياضية في الدراسات الحديثة.', fr: 'Grille d’évaluation de la rigueur méthodologique des études.', en: 'Checklist for evaluating rigor in clinical and adapted exercise trials.' } }
+            ],
+            td: [], tp: [], exams: []
+          }
+        }
+      ];
+
+      const TOPICS = [
+        {
+          id: 't1', level: 'master', status: 'available',
+          title: {
+            ar: 'نموذج مقترح: أثر برنامج نشاط بدني مكيّف على التوازن الحركي لدى كبار السن',
+            fr: 'Proposition modèle : Programme APA et équilibre chez les seniors',
+            en: 'Sample Topic: Effect of an Adapted Exercise Program on Older Adults’ Balance'
+          },
+          desc: {
+            ar: 'دراسة تطبيقية تقيس تحسّن مؤشرات التوازن والوقاية من السقوط بعد برنامج تدريبي متدرّج لمدة 8 أسابيع.',
+            fr: 'Étude expérimentale mesurant la prévention des chutes après un programme progressif de 8 semaines.',
+            en: 'Experimental study tracking fall-risk reduction after an 8-week progressive exercise protocol.'
+          },
+          tags: ['APA', 'Balance', 'Health']
+        },
+        {
+          id: 't2', level: 'master', status: 'available',
+          title: {
+            ar: 'نموذج مقترح: دور التمارين المكيّفة في التأهيل الوظيفي لآلام أسفل الظهر المزمنة',
+            fr: 'Proposition modèle : Exercices adaptés et lombalgie chronique',
+            en: 'Sample Topic: Adapted Exercise for Chronic Low Back Pain Rehabilitation'
+          },
+          desc: {
+            ar: 'تصميم بروتوكول تقوية عضلية للثبات المركزي ومرونة الجذع وتقييم أثره على مستوى الألم والوظيفة اليومية.',
+            fr: 'Protocole de gainage et mobilité évaluant la douleur et la fonction quotidienne.',
+            en: 'Core stability and mobility protocol assessing pain scores and daily functional capacity.'
+          },
+          tags: ['Rehabilitation', 'Mobility']
+        },
+        {
+          id: 't3', level: 'licence', status: 'available',
+          title: {
+            ar: 'نموذج مقترح: مستوى اللياقة البدنية المرتبطة بالصحة لدى طلبة الجامعة',
+            fr: 'Proposition modèle : Condition physique liée à la santé chez les étudiants',
+            en: 'Sample Topic: Health-Related Physical Fitness Among University Students'
+          },
+          desc: {
+            ar: 'مسح ميداني بسيط ومقارنة مؤشرات النشاط البدني الأسبوعي واللياقة القلبية التنفسية والمرونة.',
+            fr: 'Enquête de terrain comparant l’activité hebdomadaire et les indicateurs de forme.',
+            en: 'Field survey comparing weekly physical activity levels and fitness indicators.'
+          },
+          tags: ['Survey', 'Fitness', 'STAPS']
+        },
+        {
+          id: 't4', level: 'doctorat', status: 'taken',
+          title: {
+            ar: 'نموذج موضوع مسجّل: بروتوكولات إعادة التأهيل الرياضي بعد إصابات الركبة',
+            fr: 'Thème enregistré (modèle) : Réathlétisation après lésion du genou',
+            en: 'Assigned Topic (Sample): Return-to-Play Protocols After Knee Injury'
+          },
+          desc: {
+            ar: 'دراسة مقارنة لمراحل العودة الآمنة إلى النشاط البدني باستخدام اختبارات وظيفية معيارية.',
+            fr: 'Comparaison des étapes de reprise sécurisée à l’aide de tests fonctionnels standardisés.',
+            en: 'Comparing safe return-to-activity stages using standardized functional tests.'
+          },
+          tags: ['Rehab', 'Performance']
+        }
+      ];
+
+      const THESES_ARCHIVE = [
+        { year: 2025, level: 'master', student: 'نموذج — اسم الطالب', title: { ar: 'أثر برنامج تأهيلي مكيّف على المدى الحركي لمفصل الكتف', fr: 'Effet d’un programme adapté sur la mobilité de l’épaule', en: 'Effect of an Adapted Rehab Program on Shoulder Mobility' } },
+        { year: 2024, level: 'master', student: 'نموذج — اسم الطالب', title: { ar: 'دور النشاط البدني الترويحي المكيّف في تحسين جودة النوم والصحة النفسية', fr: 'Activité physique adaptée et qualité du sommeil', en: 'Adapted Recreational Activity and Sleep Quality' } },
+        { year: 2024, level: 'licence', student: 'نموذج — اسم الطالب', title: { ar: 'تقويم الوعي الصحي والنشاط البدني لدى فئة الشباب', fr: 'Évaluation de l’activité physique chez les jeunes adultes', en: 'Evaluating Physical Activity Awareness in Young Adults' } }
+      ];
+
+      const BLOG_POSTS = [
+        {
+          id: 'b1', category: 'method', date: '2026-12-10', readMin: 5,
+          catLabel: { ar: 'منهجية البحث', fr: 'Méthodologie', en: 'Methodology' },
+          title: {
+            ar: 'كيف تبني بروتوكول اختبار قبلي وبعدي موثوق في مذكرات علوم الرياضة؟',
+            fr: 'Construire un protocole pré-test / post-test fiable en STAPS',
+            en: 'Building a Reliable Pre/Post-Test Protocol in Sports Sciences'
+          },
+          excerpt: {
+            ar: 'أساسيات توحيد ظروف القياس، اختيار العيّنة، ومقارنة النتائج بموضوعية دون تحيّز.',
+            fr: 'Standardisation des mesures, choix de l’échantillon et comparaison objective des résultats.',
+            en: 'Standardizing measurements, selecting samples, and comparing outcomes objectively.'
+          },
+          content: {
+            ar: [
+              'تعتمد مصداقية أي دراسة تطبيقية في علوم وتقنيات النشاطات البدنية والرياضية على توحيد شروط القياس بين الاختبار القبلي والبعدي.',
+              'الخطوة 1: حدّد توقيت الاختبار، درجة الإحماء، والأجهزة المستخدمة بدقة في كلتا المرحلتين.',
+              'الخطوة 2: اختر اختبارات معيارية موثقة علمياً وتناسب خصائص العيّنة (العمر، الحالة الصحية، المستوى البدني).',
+              'الخطوة 3: استخدم مجموعة ضابطة متى أمكن للتحقق من أن التحسّن ناتج فعلاً عن البرنامج المكيّف.'
+            ],
+            fr: [
+              'La validité d’une étude STAPS dépend directement de la standardisation des conditions entre pré-test et post-test.',
+              'Étape 1 : Fixez horaire, échauffement et matériel identiques.',
+              'Étape 2 : Privilégiez des tests validés adaptés au public cible.',
+              'Étape 3 : Intégrez un groupe témoin lorsque possible.'
+            ],
+            en: [
+              'Reliability in applied sports science depends on standardizing conditions across pre- and post-testing.',
+              'Step 1: Keep timing, warm-up protocol, and equipment identical.',
+              'Step 2: Choose validated tests suited to your participants’ age and health profile.',
+              'Step 3: Include a control group whenever feasible.'
+            ]
+          }
+        },
+        {
+          id: 'b2', category: 'tools', date: '2026-11-28', readMin: 4,
+          catLabel: { ar: 'إعادة التأهيل', fr: 'Rééducation', en: 'Rehabilitation' },
+          title: {
+            ar: 'مبادئ الأمان والتدرّج عند تصميم برنامج نشاط بدني مكيّف',
+            fr: 'Principes de sécurité et de progressivité en APA',
+            en: 'Safety and Progression Principles in Adapted Exercise'
+          },
+          excerpt: {
+            ar: 'توازن الحمل التأهيلي، مراقبة علامات الإجهاد، وتكييف التمارين حسب الاستجابة الفردية.',
+            fr: 'Équilibre de charge, surveillance de la fatigue et individualisation.',
+            en: 'Load balancing, fatigue monitoring, and individualizing progression.'
+          },
+          content: {
+            ar: [
+              'في برامج إعادة التأهيل بواسطة النشاطات البدنية المكيّفة، يُعدّ مبدأ الفردية والتدرّج حجر الأساس لتفادي الانتكاسات.',
+              'ابدأ دائماً بتقييم مبدئي وموافقة طبية عند وجود حالات مزمنة أو إصابات حادة.',
+              'استخدم مقياس الجهد المدرَك (Borg) لمراقبة التكيّف اليومي وضبط الشدة في كل حصة.'
+            ],
+            fr: [
+              'En APA, individualisation et progressivité préviennent les blessures et favorisent l’adhésion.',
+              'Vérifiez toujours les contre-indications médicales avant de démarrer.',
+              'L’échelle de Borg aide à ajuster finement l’intensité à chaque séance.'
+            ],
+            en: [
+              'Individualization and gradual progression prevent setbacks and build adherence in APA.',
+              'Always confirm medical clearance before prescribing exercise for chronic or acute conditions.',
+              'Use the Borg RPE scale to adjust daily intensity safely.'
+            ]
+          }
+        },
+        {
+          id: 'b3', category: 'students', date: '2026-11-12', readMin: 5,
+          catLabel: { ar: 'إرشادات للطلبة', fr: 'Conseils étudiants', en: 'Student Tips' },
+          title: {
+            ar: 'كيف توفّق بين الجانب التطبيقي والمراجعة النظرية في معهد علوم الرياضة؟',
+            fr: 'Équilibrer pratique de terrain et révisions théoriques en STAPS',
+            en: 'Balancing Practical Labs and Theory Exams in Sports Sciences'
+          },
+          excerpt: {
+            ar: 'ربط المصطلحات التشريحية والفسيولوجية مباشرة بما تطبّقه في الميدان لترسيخ الفهم.',
+            fr: 'Relier anatomie et physiologie directement aux séances pratiques pour mieux mémoriser.',
+            en: 'Connect anatomy and physiology concepts directly to field sessions for lasting retention.'
+          },
+          content: {
+            ar: [
+              'أفضل طريقة لحفظ مفاهيم التشريح وفسيولوجيا الجهد هي ربط كل مفهوم بمثال تطبيقي من حصص الـ TP أو التدريب الميداني.',
+              'خصص بطاقات مراجعة موجزة للمصطلحات العلمية، التعاريف، وبروتوكولات القياس الأساسية.',
+              'درّب نفسك عبر الاختبارات القصيرة قبل الامتحان بأسبوع لتحديد الفجوات باكراً.'
+            ],
+            fr: [
+              'Reliez chaque notion d’anatomie ou de physiologie à un exercice réel vu en séance pratique.',
+              'Créez des fiches synthétiques pour les définitions et protocoles clés.',
+              'Testez-vous avec des quiz rapides une semaine avant l’examen.'
+            ],
+            en: [
+              'Anchor anatomy and physiology concepts to real exercises practiced during lab sessions.',
+              'Keep concise summary cards for key definitions and testing protocols.',
+              'Use short self-quizzes a week before exams to expose gaps early.'
+            ]
+          }
+        }
+      ];
+
+      const BOOKING_SLOTS = [
+        { id: 'sun-1000', day: { ar: 'الأحد', fr: 'Dimanche', en: 'Sunday' }, time: '10:00 – 10:30' },
+        { id: 'sun-1030', day: { ar: 'الأحد', fr: 'Dimanche', en: 'Sunday' }, time: '10:30 – 11:00' },
+        { id: 'sun-1100', day: { ar: 'الأحد', fr: 'Dimanche', en: 'Sunday' }, time: '11:00 – 11:30' },
+        { id: 'tue-1000', day: { ar: 'الثلاثاء', fr: 'Mardi', en: 'Tuesday' }, time: '10:00 – 10:30' },
+        { id: 'tue-1030', day: { ar: 'الثلاثاء', fr: 'Mardi', en: 'Tuesday' }, time: '10:30 – 11:00' },
+        { id: 'tue-1130', day: { ar: 'الثلاثاء', fr: 'Mardi', en: 'Tuesday' }, time: '11:30 – 12:00' }
+      ];
+
+      const DEFAULT_GPA_MODULES = [
+        { name: 'النشاط البدني المكيّف وإعادة التأهيل', coeff: 3, td: 14.5, exam: 13.0 },
+        { name: 'فسيولوجيا الجهد الرياضي', coeff: 3, td: 13.5, exam: 12.0 },
+        { name: 'التشريح الوظيفي والميكانيكا الحيوية', coeff: 2, td: 12.5, exam: 11.5 },
+        { name: 'علم النفس الرياضي والصحي', coeff: 2, td: 15.0, exam: 13.5 },
+        { name: 'منهجية البحث العلمي', coeff: 2, td: 15.5, exam: 14.0 },
+        { name: 'اللغة الإنجليزية التقنية', coeff: 1, td: 14.0, exam: 13.0 }
+      ];
+
+      const QUIZZES = [
+        {
+          id: 'q-apa',
+          title: { ar: 'النشاط البدني المكيّف والتأهيل', fr: 'Activités Physiques Adaptées', en: 'Adapted Physical Activity' },
+          questions: [
+            {
+              q: { ar: 'ما هو الهدف الرئيسي من مبدأ "الفردية والتدرّج" في برامج إعادة التأهيل بواسطة النشاط البدني المكيّف؟', fr: 'Quel est l’objectif principal du principe d’individualisation et de progressivité en APA ?', en: 'What is the main goal of individualization and progression in APA programs?' },
+              options: [
+                'تطبيق نفس الشدة لجميع المشاركين',
+                'ملاءمة الحمل البدني لقدرات كل حالة وتفادي الإصابات أو الانتكاس',
+                'زيادة السرعة في الأسبوع الأول فقط',
+                'إلغاء التقييم المبدئي'
+              ],
+              answer: 1,
+              exp: { ar: 'تختلف الاستجابة البدنية والصحية من شخص لآخر، لذا يجب بناء البرنامج وفق التقييم المبدئي والزيادة التدريجية الآمنة.', fr: 'Chaque participant présente des capacités uniques nécessitant une charge adaptée et progressive.', en: 'Each individual responds differently, requiring a tailored baseline and gradual safe progression.' }
+            },
+            {
+              q: { ar: 'أي أداة تُستخدم شائعاً لمراقبة الإحساس الذاتي بالمجهود خلال حصة التأهيل البدني؟', fr: 'Quel outil mesure la perception subjective de l’effort pendant une séance ?', en: 'Which tool is commonly used to monitor perceived exertion during a rehab session?' },
+              options: ['مقياس Borg (RPE)', 'مقياس ريختر', 'مقياس درجة الحرارة فقط', 'معامل الارتباط R²'],
+              answer: 0,
+              exp: { ar: 'مقياس Borg (من 6 إلى 20 أو المعدّل من 0 إلى 10) يساعد الأستاذ والممارس على ضبط شدة التمرين بأمان.', fr: 'L’échelle de Borg permet de calibrer la perception de l’effort en toute sécurité.', en: 'The Borg RPE scale helps safely monitor and adjust exercise intensity.' }
+            },
+            {
+              q: { ar: 'أي خطوة تأتي أولاً قبل بدء برنامج تأهيلي لحالة تعاني من إصابة أو مرض مزمن؟', fr: 'Quelle étape précède la mise en place d’un programme pour un public pathologique ?', en: 'Which step comes first before starting an adapted rehab program for a clinical case?' },
+              options: ['التقييم المبدئي والتحقق من الموانع الطبية', 'اختبار الجهد الأقصى مباشرة', 'المنافسة الرياضية', 'تجاهل التاريخ الصحي'],
+              answer: 0,
+              exp: { ar: 'سلامة الممارس أولوية قصوى؛ يجب التحقق من الموانع الطبية وإجراء التقييم الوظيفي المبدئي أولاً.', fr: 'La sécurité passe par la vérification médicale et l’évaluation fonctionnelle initiale.', en: 'Safety comes first through medical screening and initial functional evaluation.' }
+            }
+          ]
+        },
+        {
+          id: 'q-method',
+          title: { ar: 'فسيولوجيا الجهد ومنهجية البحث', fr: 'Physiologie & Méthodologie', en: 'Physiology & Methodology' },
+          questions: [
+            {
+              q: { ar: 'في دراسة أثر برنامج تدريبي مكيّف، ما دور "المجموعة الضابطة" (Control Group)؟', fr: 'Quel est le rôle du groupe témoin dans une étude expérimentale ?', en: 'What is the role of a control group in an adapted exercise trial?' },
+              options: [
+                'إجراء المقارنة للتحقق من أن التحسّن ناتج عن البرنامج التدريبي',
+                'رفع عدد الصفحات في المذكرة فقط',
+                'إلغاء الحاجة للاختبار القبلي',
+                'استبدال الإحصاء الوصفي'
+              ],
+              answer: 0,
+              exp: { ar: 'وجود مجموعة ضابطة يقلل أثر العوامل الدخيلة ويعزز مصداقية نتائج البرنامج المقترح.', fr: 'Le groupe témoin permet d’isoler l’effet réel du programme.', en: 'A control group isolates the true effect of the intervention from confounding factors.' }
+            },
+            {
+              q: { ar: 'تُستخدم صيغة كارفونين (Karvonen) بشكل أساسي لحساب:', fr: 'La formule de Karvonen sert principalement à calculer :', en: 'The Karvonen formula is mainly used to calculate:' },
+              options: ['معدل النبض المستهدف حسب شدة التمرين', 'مؤشر كتلة الجسم BMI', 'معامل الارتباط الخطي', 'نسبة الدهون بالملقط'],
+              answer: 0,
+              exp: { ar: 'تعتمد صيغة كارفونين على النبض الأقصى ونبض الراحة لتحديد مناطق الشدة القلبية بدقة أكبر.', fr: 'Elle utilise la fréquence cardiaque de réserve pour fixer les zones d’effort.', en: 'It uses heart rate reserve to prescribe accurate aerobic training zones.' }
+            }
+          ]
+        }
+      ];
+
+      // --- State ---
+      const state = {
+        lang: loadJson(STORAGE_KEYS.lang, 'ar'),
+        profile: mergeProfile(loadJson(STORAGE_KEYS.profile, null)),
+        activeTab: 'home',
+        pubQuery: '',
+        pubType: 'all',
+        pubYear: 'all',
+        expandedPubs: {},
+        courseLevel: 'all',
+        courseSem: 'all',
+        selectedCourseId: null,
+        courseResTab: 'lectures',
+        supTab: 'proposed',
+        supLevel: 'all',
+        archiveQuery: '',
+        blogCat: 'all',
+        blogSavedOnly: false,
+        toolsTab: 'booking',
+        selectedSlotId: null,
+        bookings: loadJson(STORAGE_KEYS.bookings, []),
+        bookmarks: loadJson(STORAGE_KEYS.bookmarks, []),
+        applications: loadJson(STORAGE_KEYS.applications, []),
+        gpaModules: loadJson(STORAGE_KEYS.gpaModules, DEFAULT_GPA_MODULES.slice()),
+        gpaRatio: 0.4,
+        activeQuizId: 'q-apa',
+        quizIndex: 0,
+        quizScore: 0,
+        quizSelectedOpt: null,
+        quizFinished: false
+      };
+
+      function loadJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function saveJson(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+      }
+      function mergeProfile(saved) {
+        if (!saved) return JSON.parse(JSON.stringify(DEFAULT_PROFILE));
+        const p = JSON.parse(JSON.stringify(DEFAULT_PROFILE));
+        Object.keys(saved).forEach(k => {
+          if (typeof saved[k] === 'object' && saved[k] !== null && p[k]) {
+            p[k] = Object.assign({}, p[k], saved[k]);
+          } else if (saved[k] !== undefined && saved[k] !== '') {
+            p[k] = saved[k];
+          }
+        });
+        return p;
+      }
+
+      function t(obj) {
+        if (obj == null) return '';
+        if (typeof obj === 'string') return obj;
+        return obj[state.lang] || obj.ar || obj.en || obj.fr || '';
+      }
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function openModal(title, bodyHtml, footerHtml, subtitle) {
+        document.getElementById('modal-title').textContent = title;
+        const sub = document.getElementById('modal-subtitle');
+        if (subtitle) { sub.textContent = subtitle; sub.classList.remove('hidden'); }
+        else { sub.classList.add('hidden'); }
+        document.getElementById('modal-body').innerHTML = bodyHtml;
+        const foot = document.getElementById('modal-footer');
+        if (footerHtml) { foot.innerHTML = footerHtml; foot.classList.remove('hidden'); }
+        else { foot.innerHTML = ''; foot.classList.add('hidden'); }
+        const back = document.getElementById('modal-backdrop');
+        back.classList.remove('hidden');
+        back.classList.add('flex');
+      }
+      function closeModal() {
+        const back = document.getElementById('modal-backdrop');
+        back.classList.add('hidden');
+        back.classList.remove('flex');
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      }
+
+      function openMailto(subject, bodyLines) {
+        const mail = state.profile.email || 'h.younsi@univ-dbkm.dz';
+        const url = 'mailto:' + encodeURIComponent(mail) +
+          '?subject=' + encodeURIComponent(subject) +
+          '&body=' + encodeURIComponent(bodyLines.join('\n'));
+        window.location.href = url;
+      }
+
+      // --- Header & Shell Render ---
+      function renderShell() {
+        const u = UI[state.lang];
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+        document.title = t(state.profile.name) + ' — ' + u.tabs[state.activeTab];
+
+        document.getElementById('header-name').textContent = t(state.profile.name);
+        document.getElementById('header-univ').textContent = t(state.profile.university);
+        document.getElementById('customize-btn-label').textContent = u.customize;
+        document.getElementById('demo-banner-text').textContent = u.demoBanner;
+        document.getElementById('banner-customize-btn').textContent = u.customize;
+        document.getElementById('footer-name').textContent = t(state.profile.name);
+        document.getElementById('footer-dept').textContent = t(state.profile.faculty);
+        document.getElementById('footer-note').textContent = u.footerNote;
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          const active = btn.dataset.lang === state.lang;
+          btn.className = 'lang-btn px-2 py-1 rounded-md font-medium transition ' + (
+            active
+              ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+              : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+          );
+        });
+
+        const nav = document.getElementById('main-nav');
+        const tabKeys = ['home', 'research', 'courses', 'supervision', 'blog', 'tools'];
+        nav.innerHTML = tabKeys.map(k => {
+          const active = state.activeTab === k;
+          return `<button type="button" data-tab="${k}" class="nav-tab whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition shrink-0 ${
+            active
+              ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+              : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--accent)]'
+          }">${escapeHtml(u.tabs[k])}</button>`;
+        }).join('');
+        nav.querySelectorAll('.nav-tab').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+      }
+
+      function switchTab(tab) {
+        state.activeTab = tab;
+        if (tab !== 'courses') state.selectedCourseId = null;
+        renderShell();
+        renderMain();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // --- Render Sections ---
+      function renderMain() {
+        const main = document.getElementById('main-content');
+        let html = '';
+        if (state.activeTab === 'home') html = renderHome();
+        else if (state.activeTab === 'research') html = renderResearch();
+        else if (state.activeTab === 'courses') html = renderCourses();
+        else if (state.activeTab === 'supervision') html = renderSupervision();
+        else if (state.activeTab === 'blog') html = renderBlog();
+        else if (state.activeTab === 'tools') html = renderTools();
+
+        main.innerHTML = `<div class="fade-in space-y-6">${html}</div>`;
+        bindMainEvents();
+      }
+
+      function renderPubChartSvg() {
+        const maxVal = Math.max(...PUB_CHART.map(d => d.count));
+        const w = 480, h = 165, padL = 24, padR = 16, padT = 18, padB = 28;
+        const innerW = w - padL - padR;
+        const innerH = h - padT - padB;
+        const slotW = innerW / PUB_CHART.length;
+        const barW = Math.min(44, slotW * 0.56);
+
+        const bars = PUB_CHART.map((d, i) => {
+          const bh = (d.count / maxVal) * innerH;
+          const x = padL + i * slotW + (slotW - barW) / 2;
+          const y = padT + innerH - bh;
+          return `
+            <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="6" fill="var(--primary)" opacity="0.88" />
+            <text x="${(x + barW / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">${d.count}</text>
+            <text x="${(x + barW / 2).toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${d.year}</text>
+          `;
+        }).join('');
+
+        return `
+          <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto" role="img" aria-label="Publications per year">
+            <line x1="${padL}" y1="${padT + innerH}" x2="${w - padR}" y2="${padT + innerH}" stroke="var(--border)" stroke-width="1" />
+            ${bars}
+          </svg>
+        `;
+      }
+
+      function renderHome() {
+        const u = UI[state.lang];
+        const openTopicsCount = TOPICS.filter(x => x.status === 'available').length;
+        const prioClass = {
+          urgent: 'text-[var(--error)] border-[var(--error)]',
+          exam: 'text-[var(--warning)] border-[var(--warning)]',
+          lecture: 'text-[var(--link)] border-[var(--link)]',
+          reminder: 'text-[var(--muted-foreground)] border-[var(--border)]'
+        };
+
+        return `
+          <!-- Hero Profile Card -->
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8">
+            <div class="flex flex-col md:flex-row gap-6 items-start">
+              <img src="${DEFAULT_IMG}" alt="${escapeHtml(t(state.profile.name))}" class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl object-cover border border-[var(--border)] shrink-0" />
+              <div class="flex-1 min-w-0 space-y-3">
+                <div>
+                  <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">${escapeHtml(t(state.profile.name))}</h1>
+                  <p class="text-sm sm:text-base font-medium text-[var(--link)] mt-1">${escapeHtml(t(state.profile.rank))}</p>
+                  <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">${escapeHtml(t(state.profile.university))} — ${escapeHtml(t(state.profile.faculty))}</p>
+                </div>
+                <p class="text-sm text-[var(--foreground)] leading-relaxed max-w-2xl">${escapeHtml(t(state.profile.bio))}</p>
+
+                <!-- Primary Actions -->
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <button type="button" id="btn-view-cv" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">${escapeHtml(u.hero.viewCv)}</button>
+                  <button type="button" id="btn-goto-booking" class="px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--accent)] text-xs font-medium text-[var(--foreground)] transition">${escapeHtml(u.hero.bookOffice)}</button>
+                  <button type="button" id="btn-copy-email" class="px-3.5 py-2 rounded-xl border border-[var(--border)] bg-transparent hover:bg-[var(--accent)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">${escapeHtml(u.hero.copyEmail)}: <span class="font-mono text-[var(--foreground)]" dir="ltr">${escapeHtml(state.profile.email)}</span></button>
+                </div>
+
+                <!-- Academic Links -->
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">
+                  <span><strong class="text-[var(--foreground)]">${escapeHtml(u.hero.officeLabel)}:</strong> ${escapeHtml(t(state.profile.office))}</span>
+                  <span><strong class="text-[var(--foreground)]">${escapeHtml(u.hero.hoursLabel)}:</strong> ${escapeHtml(t(state.profile.officeHours))}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <a href="${escapeHtml(state.profile.scholarUrl)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs text-[var(--link)] hover:underline">${escapeHtml(u.hero.scholar)}</a>
+                  <span class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)] font-mono" dir="ltr">ORCID: ${escapeHtml(state.profile.orcidId)}</span>
+                  <a href="${escapeHtml(state.profile.researchGateUrl)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs text-[var(--link)] hover:underline">${escapeHtml(u.hero.rg)}</a>
+                  <a href="${escapeHtml(state.profile.linkedinUrl)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs text-[var(--link)] hover:underline">${escapeHtml(u.hero.linkedin)}</a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Compact Stats Row -->
+          <section class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+            ${[
+              { n: PUBLICATIONS.length + '+', label: u.stats.pubs, tab: 'research' },
+              { n: COURSES.length, label: u.stats.courses, tab: 'courses' },
+              { n: THESES_ARCHIVE.length + '+', label: u.stats.theses, tab: 'supervision' },
+              { n: openTopicsCount, label: u.stats.openTopics, tab: 'supervision' }
+            ].map(s => `
+              <button type="button" data-goto="${s.tab}" class="goto-btn bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl p-4 text-start transition">
+                <div class="text-2xl font-bold text-[var(--foreground)] tabular-nums">${s.n}</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-1">${escapeHtml(s.label)}</div>
+              </button>
+            `).join('')}
+          </section>
+
+          <!-- Two Column Editorial Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Left/Main: Announcements & Career Timeline -->
+            <div class="lg:col-span-2 space-y-6">
+              <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5">
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+                  <h2 class="text-base font-bold text-[var(--foreground)]">${escapeHtml(u.home.announcementsTitle)}</h2>
+                  <button type="button" data-goto="courses" class="goto-btn text-xs text-[var(--link)] hover:underline font-medium">${escapeHtml(u.home.viewAllAnnouncements)}</button>
+                </div>
+                <div class="divide-y divide-[var(--card-border)]">
+                  ${ANNOUNCEMENTS.map(a => `
+                    <article class="py-3.5 space-y-1">
+                      <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <span class="px-2 py-0.5 rounded-full border font-medium ${prioClass[a.priority] || ''}">${escapeHtml(u.courses.priorityLabels[a.priority])}</span>
+                        <span class="text-[var(--muted-foreground)] font-mono" dir="ltr">${a.date}</span>
+                      </div>
+                      <h3 class="text-sm font-semibold text-[var(--foreground)]">${escapeHtml(t(a.title))}</h3>
+                      <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t(a.body))}</p>
+                    </article>
+                  `).join('')}
+                </div>
+              </section>
+
+              <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5">
+                <h2 class="text-base font-bold text-[var(--foreground)] pb-3 border-b border-[var(--card-border)]">${escapeHtml(u.home.timelineTitle)}</h2>
+                <div class="mt-4 space-y-4">
+                  ${TIMELINE.map(item => `
+                    <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+                      <span class="text-xs font-mono font-semibold text-[var(--link)] sm:w-28 shrink-0" dir="ltr">${item.period}</span>
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-[var(--foreground)]">${escapeHtml(t(item.title))}</div>
+                        <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t(item.place))}</div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </section>
+            </div>
+
+            <!-- Right/Side: Interests & Publications Chart -->
+            <div class="space-y-6">
+              <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5">
+                <h2 class="text-base font-bold text-[var(--foreground)] pb-3 border-b border-[var(--card-border)]">${escapeHtml(u.home.interestsTitle)}</h2>
+                <div class="flex flex-wrap gap-2 mt-3">
+                  ${(INTERESTS[state.lang] || INTERESTS.ar).map(tag => `
+                    <span class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs text-[var(--foreground)]">${escapeHtml(tag)}</span>
+                  `).join('')}
+                </div>
+              </section>
+
+              <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5">
+                <h2 class="text-base font-bold text-[var(--foreground)] pb-3 border-b border-[var(--card-border)]">${escapeHtml(u.home.chartTitle)}</h2>
+                <div class="mt-3">${renderPubChartSvg()}</div>
+              </section>
+
+              <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-2">
+                <h2 class="text-base font-bold text-[var(--foreground)] pb-2 border-b border-[var(--card-border)]">${escapeHtml(u.home.quickAccessTitle)}</h2>
+                ${['courses', 'supervision', 'blog', 'tools'].map(k => `
+                  <button type="button" data-goto="${k}" class="goto-btn w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[var(--content)] hover:bg-[var(--accent)] text-xs font-medium text-[var(--foreground)] transition">
+                    <span>${escapeHtml(u.tabs[k])}</span>
+                    <span class="text-[var(--muted-foreground)]">${state.lang === 'ar' ? '←' : '→'}</span>
+                  </button>
+                `).join('')}
+              </section>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderResearch() {
+        const u = UI[state.lang];
+        const years = [...new Set(PUBLICATIONS.map(p => p.year))].sort((a, b) => b - a);
+        const q = state.pubQuery.trim().toLowerCase();
+        const filtered = PUBLICATIONS.filter(p => {
+          if (state.pubType !== 'all' && p.type !== state.pubType) return false;
+          if (state.pubYear !== 'all' && String(p.year) !== String(state.pubYear)) return false;
+          if (q) {
+            const hay = (t(p.title) + ' ' + p.authors + ' ' + t(p.venue) + ' ' + p.doi).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        return `
+          <div class="space-y-1">
+            <h1 class="text-2xl font-bold text-[var(--foreground)]">${escapeHtml(u.research.title)}</h1>
+            <p class="text-sm text-[var(--muted-foreground)]">${escapeHtml(u.research.subtitle)}</p>
+          </div>
+
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <input id="pub-search" type="search" value="${escapeHtml(state.pubQuery)}" placeholder="${escapeHtml(u.research.searchPlaceholder)}" class="flex-1 min-w-0 px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+              <select id="pub-year" class="px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-medium text-[var(--foreground)]">
+                <option value="all" ${state.pubYear === 'all' ? 'selected' : ''}>${escapeHtml(u.research.allYears)}</option>
+                ${years.map(y => `<option value="${y}" ${String(state.pubYear) === String(y) ? 'selected' : ''}>${y}</option>`).join('')}
+              </select>
+            </div>
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              ${['all', 'journal', 'conference', 'book', 'chapter'].map(tp => {
+                const active = state.pubType === tp;
+                const label = tp === 'all' ? u.research.allTypes : u.research.types[tp];
+                return `<button type="button" data-pub-type="${tp}" class="pub-type-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
+                  active
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+                    : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
+                }">${escapeHtml(label)}</button>`;
+              }).join('')}
+            </div>
+          </section>
+
+          <section class="space-y-3">
+            ${filtered.length ? filtered.map(p => {
+              const exp = !!state.expandedPubs[p.id];
+              return `
+                <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] font-medium text-[var(--link)]">${escapeHtml(u.research.types[p.type])}</span>
+                      <span class="font-mono text-[var(--muted-foreground)]">${p.year}</span>
+                    </div>
+                    <span class="font-mono text-xs text-[var(--muted-foreground)] truncate max-w-full" dir="ltr">${escapeHtml(p.doi)}</span>
+                  </div>
+                  <h2 class="text-base font-bold text-[var(--foreground)] leading-snug">${escapeHtml(t(p.title))}</h2>
+                  <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(p.authors)} · <span class="text-[var(--foreground)] font-medium">${escapeHtml(t(p.venue))}</span></p>
+                  ${exp ? `<p class="text-xs sm:text-sm text-[var(--foreground)] bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3.5 leading-relaxed">${escapeHtml(t(p.abstract))}</p>` : ''}
+                  <div class="flex flex-wrap items-center gap-2 pt-1">
+                    <button type="button" data-toggle-abs="${p.id}" class="pub-abs-btn px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--accent)] text-xs font-medium text-[var(--foreground)] transition">${escapeHtml(exp ? u.research.hideAbstract : u.research.abstract)}</button>
+                    <button type="button" data-cite-pub="${p.id}" class="pub-cite-btn px-3 py-1.5 rounded-lg border border-[var(--border)] bg-transparent hover:bg-[var(--accent)] text-xs font-medium text-[var(--link)] transition">${escapeHtml(u.research.cite)}</button>
+                  </div>
+                </article>
+              `;
+            }).join('') : `<div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 text-center text-sm text-[var(--muted-foreground)]">${escapeHtml(u.research.noResults)}</div>`}
+          </section>
+        `;
+      }
+
+      function renderCourses() {
+        const u = UI[state.lang];
+        if (state.selectedCourseId) {
+          const course = COURSES.find(c => c.id === state.selectedCourseId);
+          if (course) {
+            const list = course.resources[state.courseResTab] || [];
+            const resTabs = [
+              { k: 'lectures', label: u.courses.lectures },
+              { k: 'td', label: u.courses.td },
+              { k: 'tp', label: u.courses.tp },
+              { k: 'exams', label: u.courses.exams }
+            ];
+            return `
+              <button type="button" id="back-to-courses" class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--link)] hover:underline">
+                <span>${state.lang === 'ar' ? '→' : '←'}</span>
+                <span>${escapeHtml(u.courses.backToCourses)}</span>
+              </button>
+              <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-3">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] font-mono text-[var(--link)]" dir="ltr">${course.code}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[var(--foreground)]">${escapeHtml(u.courses.levels[course.level])}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${escapeHtml(u.courses.semesters[course.semester])}</span>
+                  <span class="text-[var(--muted-foreground)]">${escapeHtml(u.courses.coeff)}: ${course.coeff} · ${escapeHtml(u.courses.credits)}: ${course.credits}</span>
+                </div>
+                <h1 class="text-xl sm:text-2xl font-bold text-[var(--foreground)]">${escapeHtml(t(course.title))}</h1>
+                <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t(course.summary))}</p>
+                <div class="text-xs text-[var(--foreground)] pt-1">${escapeHtml(t(course.schedule))}</div>
+              </section>
+
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                ${resTabs.map(rt => {
+                  const cnt = (course.resources[rt.k] || []).length;
+                  const active = state.courseResTab === rt.k;
+                  return `<button type="button" data-res-tab="${rt.k}" class="course-res-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-medium border transition ${
+                    active
+                      ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+                      : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
+                  }">${escapeHtml(rt.label)} (${cnt})</button>`;
+                }).join('')}
+              </div>
+
+              <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl divide-y divide-[var(--card-border)]">
+                ${list.length ? list.map((res, idx) => `
+                  <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="min-w-0 space-y-1">
+                      <h3 class="text-sm font-semibold text-[var(--foreground)]">${escapeHtml(t(res.title))}</h3>
+                      <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(res.info)}</p>
+                    </div>
+                    <button type="button" data-res-idx="${idx}" class="preview-res-btn shrink-0 px-3.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--accent)] text-xs font-medium text-[var(--link)] transition">${escapeHtml(u.courses.previewResource)}</button>
+                  </div>
+                `).join('') : `<div class="p-8 text-center text-sm text-[var(--muted-foreground)]">${escapeHtml(u.courses.emptyRes)}</div>`}
+              </section>
+            `;
+          }
+        }
+
+        const filtered = COURSES.filter(c => {
+          if (state.courseLevel !== 'all' && c.level !== state.courseLevel) return false;
+          if (state.courseSem !== 'all' && c.semester !== state.courseSem) return false;
+          return true;
+        });
+
+        return `
+          <div class="space-y-1">
+            <h1 class="text-2xl font-bold text-[var(--foreground)]">${escapeHtml(u.courses.title)}</h1>
+            <p class="text-sm text-[var(--muted-foreground)]">${escapeHtml(u.courses.subtitle)}</p>
+          </div>
+
+          <!-- Announcements Box -->
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+            <h2 class="text-base font-bold text-[var(--foreground)]">${escapeHtml(u.courses.announcementsHeading)}</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              ${ANNOUNCEMENTS.map(a => `
+                <article class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3.5 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2 text-xs">
+                    <span class="font-semibold text-[var(--link)]">${escapeHtml(u.courses.priorityLabels[a.priority])}</span>
+                    <span class="font-mono text-[var(--muted-foreground)]" dir="ltr">${a.date}</span>
+                  </div>
+                  <h3 class="text-xs font-bold text-[var(--foreground)]">${escapeHtml(t(a.title))}</h3>
+                  <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t(a.body))}</p>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Filters -->
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="course-level" class="px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-medium text-[var(--foreground)]">
+              <option value="all" ${state.courseLevel === 'all' ? 'selected' : ''}>${escapeHtml(u.courses.allLevels)}</option>
+              ${['licence', 'master', 'doctorat'].map(lv => `<option value="${lv}" ${state.courseLevel === lv ? 'selected' : ''}>${escapeHtml(u.courses.levels[lv])}</option>`).join('')}
+            </select>
+            <select id="course-sem" class="px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-medium text-[var(--foreground)]">
+              <option value="all" ${state.courseSem === 'all' ? 'selected' : ''}>${escapeHtml(u.courses.allSemesters)}</option>
+              ${['s1', 's2'].map(sm => `<option value="${sm}" ${state.courseSem === sm ? 'selected' : ''}>${escapeHtml(u.courses.semesters[sm])}</option>`).join('')}
+            </select>
+          </div>
+
+          <!-- Courses Grid -->
+          <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${filtered.map(c => {
+              const totalRes = c.resources.lectures.length + c.resources.td.length + c.resources.tp.length + c.resources.exams.length;
+              return `
+                <article class="bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl p-5 flex flex-col justify-between gap-4 transition">
+                  <div class="space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span class="font-mono font-semibold text-[var(--link)]" dir="ltr">${c.code}</span>
+                      <span class="text-[var(--muted-foreground)]">${escapeHtml(u.courses.levels[c.level])} · ${escapeHtml(u.courses.semesters[c.semester])}</span>
+                    </div>
+                    <h2 class="text-base font-bold text-[var(--foreground)]">${escapeHtml(t(c.title))}</h2>
+                    <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t(c.summary))}</p>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-3 border-t border-[var(--card-border)]">
+                    <span class="text-xs text-[var(--muted-foreground)]">${escapeHtml(u.courses.coeff)} ${c.coeff} · ${totalRes} ${state.lang === 'ar' ? 'ملف' : state.lang === 'fr' ? 'supports' : 'files'}</span>
+                    <button type="button" data-open-course="${c.id}" class="open-course-btn px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">${escapeHtml(u.courses.openCourse)}</button>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </section>
+        `;
+      }
+
+      function renderSupervision() {
+        const u = UI[state.lang];
+        const proposed = TOPICS.filter(tp => state.supLevel === 'all' || tp.level === state.supLevel);
+        const q = state.archiveQuery.trim().toLowerCase();
+        const archive = THESES_ARCHIVE.filter(a => !q || (t(a.title) + ' ' + a.student + ' ' + a.year).toLowerCase().includes(q));
+        const appliedIds = new Set(state.applications.map(a => a.topicId));
+
+        return `
+          <div class="space-y-1">
+            <h1 class="text-2xl font-bold text-[var(--foreground)]">${escapeHtml(u.supervision.title)}</h1>
+            <p class="text-sm text-[var(--muted-foreground)]">${escapeHtml(u.supervision.subtitle)}</p>
+          </div>
+
+          <div class="flex items-center gap-2 border-b border-[var(--border)] pb-3">
+            ${['proposed', 'archive'].map(tab => `
+              <button type="button" data-sup-tab="${tab}" class="sup-tab-btn px-4 py-2 rounded-xl text-xs font-semibold transition ${
+                state.supTab === tab
+                  ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                  : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+              }">${escapeHtml(tab === 'proposed' ? u.supervision.tabProposed : u.supervision.tabArchive)}</button>
+            `).join('')}
+          </div>
+
+          ${state.supTab === 'proposed' ? `
+            <div class="flex flex-wrap gap-1.5">
+              ${['all', 'licence', 'master', 'doctorat'].map(lv => `
+                <button type="button" data-sup-level="${lv}" class="sup-level-btn px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
+                  state.supLevel === lv
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+                    : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
+                }">${escapeHtml(lv === 'all' ? u.courses.allLevels : u.courses.levels[lv])}</button>
+              `).join('')}
+            </div>
+
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${proposed.map(tp => {
+                const isAvail = tp.status === 'available';
+                const isApplied = appliedIds.has(tp.id);
+                return `
+                  <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between gap-2 text-xs">
+                        <span class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[var(--foreground)] font-medium">${escapeHtml(u.courses.levels[tp.level])}</span>
+                        <span class="font-semibold ${isAvail ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${escapeHtml(isAvail ? u.supervision.available : u.supervision.taken)}</span>
+                      </div>
+                      <h2 class="text-base font-bold text-[var(--foreground)] leading-snug">${escapeHtml(t(tp.title))}</h2>
+                      <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t(tp.desc))}</p>
+                      <div class="flex flex-wrap gap-1.5 pt-1">
+                        ${tp.tags.map(tg => `<span class="px-2 py-0.5 rounded bg-[var(--content)] text-xs text-[var(--muted-foreground)] font-mono">${escapeHtml(tg)}</span>`).join('')}
+                      </div>
+                    </div>
+                    ${isAvail ? `
+                      <button type="button" data-apply-topic="${tp.id}" ${isApplied ? 'disabled' : ''} class="apply-topic-btn w-full py-2 rounded-xl text-xs font-semibold transition ${
+                        isApplied
+                          ? 'bg-[var(--content)] text-[var(--success)] border border-[var(--card-border)] cursor-default'
+                          : 'bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90'
+                      }">${escapeHtml(isApplied ? u.supervision.applied : u.supervision.apply)}</button>
+                    ` : ''}
+                  </article>
+                `;
+              }).join('')}
+            </section>
+
+            ${state.applications.length ? `
+              <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-2">
+                <h3 class="text-sm font-bold text-[var(--foreground)]">${escapeHtml(u.supervision.myAppsTitle)}</h3>
+                <div class="divide-y divide-[var(--card-border)]">
+                  ${state.applications.map(ap => `
+                    <div class="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span class="font-semibold text-[var(--foreground)]">${escapeHtml(ap.studentName)} — <span class="font-normal text-[var(--muted-foreground)]">${escapeHtml(ap.topicTitle)}</span></span>
+                      <span class="font-mono text-[var(--muted-foreground)]" dir="ltr">${escapeHtml(ap.date)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </section>
+            ` : ''}
+          ` : `
+            <input id="archive-search" type="search" value="${escapeHtml(state.archiveQuery)}" placeholder="${escapeHtml(u.supervision.searchArchive)}" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-x-auto">
+              <table class="w-full text-xs text-start min-w-[520px]">
+                <thead class="bg-[var(--content)] border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <tr>
+                    <th class="px-4 py-3 text-start font-semibold">${state.lang === 'ar' ? 'السنة' : state.lang === 'fr' ? 'Année' : 'Year'}</th>
+                    <th class="px-4 py-3 text-start font-semibold">${state.lang === 'ar' ? 'المستوى' : state.lang === 'fr' ? 'Niveau' : 'Level'}</th>
+                    <th class="px-4 py-3 text-start font-semibold">${state.lang === 'ar' ? 'عنوان المذكرة' : state.lang === 'fr' ? 'Titre' : 'Thesis Title'}</th>
+                    <th class="px-4 py-3 text-start font-semibold">${state.lang === 'ar' ? 'الطالب / الطلبة' : state.lang === 'fr' ? 'Étudiant(s)' : 'Student(s)'}</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--card-border)]">
+                  ${archive.map(a => `
+                    <tr>
+                      <td class="px-4 py-3 font-mono text-[var(--muted-foreground)]">${a.year}</td>
+                      <td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] text-[var(--foreground)]">${escapeHtml(u.courses.levels[a.level])}</span></td>
+                      <td class="px-4 py-3 font-semibold text-[var(--foreground)]">${escapeHtml(t(a.title))}</td>
+                      <td class="px-4 py-3 text-[var(--muted-foreground)]">${escapeHtml(a.student)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </section>
+          `}
+        `;
+      }
+
+      function renderBlog() {
+        const u = UI[state.lang];
+        const filtered = BLOG_POSTS.filter(p => {
+          if (state.blogSavedOnly && !state.bookmarks.includes(p.id)) return false;
+          if (state.blogCat !== 'all' && p.category !== state.blogCat) return false;
+          return true;
+        });
+
+        return `
+          <div class="space-y-1">
+            <h1 class="text-2xl font-bold text-[var(--foreground)]">${escapeHtml(u.blog.title)}</h1>
+            <p class="text-sm text-[var(--muted-foreground)]">${escapeHtml(u.blog.subtitle)}</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              ${['all', 'method', 'tools', 'students'].map(cat => {
+                const label = cat === 'all' ? u.blog.allCats : t(BLOG_POSTS.find(p => p.category === cat).catLabel);
+                const active = state.blogCat === cat && !state.blogSavedOnly;
+                return `<button type="button" data-blog-cat="${cat}" class="blog-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
+                  active
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+                    : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
+                }">${escapeHtml(label)}</button>`;
+              }).join('')}
+            </div>
+            <button type="button" id="blog-saved-toggle" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
+              state.blogSavedOnly
+                ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+                : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
+            }">${escapeHtml(u.blog.savedOnly)} (${state.bookmarks.length})</button>
+          </div>
+
+          <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${filtered.length ? filtered.map(p => {
+              const saved = state.bookmarks.includes(p.id);
+              return `
+                <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col justify-between gap-4">
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+                      <span class="font-medium text-[var(--link)]">${escapeHtml(t(p.catLabel))}</span>
+                      <span>${p.readMin} ${escapeHtml(u.blog.minRead)}</span>
+                    </div>
+                    <h2 class="text-base font-bold text-[var(--foreground)] leading-snug">${escapeHtml(t(p.title))}</h2>
+                    <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t(p.excerpt))}</p>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-3 border-t border-[var(--card-border)]">
+                    <button type="button" data-read-blog="${p.id}" class="read-blog-btn text-xs font-semibold text-[var(--link)] hover:underline">${escapeHtml(u.blog.readArticle)}</button>
+                    <button type="button" data-save-blog="${p.id}" class="save-blog-btn px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs font-medium ${saved ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">${escapeHtml(saved ? u.blog.saved : u.blog.save)}</button>
+                  </div>
+                </article>
+              `;
+            }).join('') : `<div class="md:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 text-center text-sm text-[var(--muted-foreground)]">${escapeHtml(u.blog.noPosts)}</div>`}
+          </section>
+        `;
+      }
+
+      function calcModuleAvg(m) {
+        const td = parseFloat(m.td) || 0;
+        const ex = parseFloat(m.exam) || 0;
+        const w = state.gpaRatio;
+        return Math.max(0, Math.min(20, td * w + ex * (1 - w)));
+      }
+
+      function renderTools() {
+        const u = UI[state.lang];
+        const tabs = [
+          { k: 'booking', label: u.tools.tabBooking },
+          { k: 'gpa', label: u.tools.tabGpa },
+          { k: 'quiz', label: u.tools.tabQuiz }
+        ];
+
+        let body = '';
+        if (state.toolsTab === 'booking') {
+          const bookedIds = new Set(state.bookings.map(b => b.slotId));
+          body = `
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+              <form id="booking-form" class="lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+                <div class="space-y-2">
+                  <label class="block text-xs font-semibold text-[var(--foreground)]">${escapeHtml(u.tools.booking.selectSlot)}</label>
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    ${BOOKING_SLOTS.map(s => {
+                      const taken = bookedIds.has(s.id);
+                      const sel = state.selectedSlotId === s.id;
+                      return `<button type="button" data-slot="${s.id}" ${taken ? 'disabled' : ''} class="slot-btn px-3 py-2 rounded-xl border text-xs text-center transition ${
+                        taken
+                          ? 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--card-border)] opacity-60 cursor-not-allowed line-through'
+                          : sel
+                            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold'
+                            : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'
+                      }"><div>${escapeHtml(t(s.day))}</div><div class="font-mono mt-0.5" dir="ltr">${s.time}</div></button>`;
+                    }).join('')}
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs text-[var(--muted-foreground)] mb-1">${escapeHtml(u.tools.booking.name)}</label>
+                    <input id="bk-name" type="text" required class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm text-[var(--foreground)]" />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-[var(--muted-foreground)] mb-1">${escapeHtml(u.tools.booking.studentId)}</label>
+                    <input id="bk-id" type="text" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm text-[var(--foreground)] font-mono" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs text-[var(--muted-foreground)] mb-1">${escapeHtml(u.tools.booking.level)}</label>
+                    <select id="bk-level" class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm text-[var(--foreground)]">
+                      ${['licence', 'master', 'doctorat'].map(lv => `<option value="${lv}">${escapeHtml(u.courses.levels[lv])}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs text-[var(--muted-foreground)] mb-1">${escapeHtml(u.tools.booking.purpose)}</label>
+                    <select id="bk-purpose" class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm text-[var(--foreground)]">
+                      ${u.tools.booking.purposes.map(pr => `<option value="${escapeHtml(pr)}">${escapeHtml(pr)}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">${escapeHtml(u.tools.booking.note)}</label>
+                  <input id="bk-note" type="text" class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm text-[var(--foreground)]" />
+                </div>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">${escapeHtml(u.tools.booking.confirm)}</button>
+              </form>
+
+              <aside class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3 h-fit">
+                <h2 class="text-sm font-bold text-[var(--foreground)]">${escapeHtml(u.tools.booking.listTitle)}</h2>
+                ${state.bookings.length ? `
+                  <div class="divide-y divide-[var(--card-border)]">
+                    ${state.bookings.map(b => {
+                      const sl = BOOKING_SLOTS.find(x => x.id === b.slotId);
+                      return `
+                        <div class="py-3 flex items-start justify-between gap-2 text-xs">
+                          <div class="space-y-0.5 min-w-0">
+                            <div class="font-semibold text-[var(--foreground)]">${escapeHtml(b.name)}</div>
+                            <div class="text-[var(--link)]">${sl ? escapeHtml(t(sl.day)) + ' · ' + sl.time : b.slotId}</div>
+                            <div class="text-[var(--muted-foreground)]">${escapeHtml(b.purpose)}</div>
+                          </div>
+                          <button type="button" data-cancel-booking="${b.slotId}" class="cancel-bk-btn text-[var(--error)] hover:underline shrink-0">${escapeHtml(u.tools.booking.cancel)}</button>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                ` : `<p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(u.tools.booking.emptyList)}</p>`}
+              </aside>
+            </div>
+          `;
+        } else if (state.toolsTab === 'gpa') {
+          let sumWeighted = 0, sumCoeff = 0;
+          state.gpaModules.forEach(m => {
+            const c = Math.max(0, parseFloat(m.coeff) || 0);
+            sumWeighted += calcModuleAvg(m) * c;
+            sumCoeff += c;
+          });
+          const gpa = sumCoeff > 0 ? (sumWeighted / sumCoeff) : 0;
+          const status = gpa >= 10
+            ? { text: u.tools.gpa.statusPass, cls: 'text-[var(--success)]' }
+            : gpa >= 8
+              ? { text: u.tools.gpa.statusComp, cls: 'text-[var(--warning)]' }
+              : { text: u.tools.gpa.statusFail, cls: 'text-[var(--error)]' };
+
+          body = `
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--card-border)]">
+                <div class="flex flex-wrap items-baseline gap-6">
+                  <div>
+                    <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(u.tools.gpa.avgLabel)}</div>
+                    <div id="gpa-value" class="text-3xl font-bold text-[var(--foreground)] tabular-nums" dir="ltr">${gpa.toFixed(2)} <span class="text-base font-medium text-[var(--muted-foreground)]">/ 20</span></div>
+                  </div>
+                  <div>
+                    <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(u.tools.gpa.totalCoeffLabel)}</div>
+                    <div id="gpa-coeff" class="text-xl font-bold text-[var(--foreground)] tabular-nums">${sumCoeff}</div>
+                  </div>
+                  <div id="gpa-status" class="text-xs font-semibold ${status.cls}">${escapeHtml(status.text)}</div>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                  <label class="text-[var(--muted-foreground)]">${escapeHtml(u.tools.gpa.ratioLabel)}</label>
+                  <select id="gpa-ratio" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">
+                    <option value="0.4" ${state.gpaRatio === 0.4 ? 'selected' : ''}>40% / 60%</option>
+                    <option value="0.5" ${state.gpaRatio === 0.5 ? 'selected' : ''}>50% / 50%</option>
+                    <option value="0.33" ${state.gpaRatio === 0.33 ? 'selected' : ''}>33% / 67%</option>
+                    <option value="0" ${state.gpaRatio === 0 ? 'selected' : ''}>0% / 100%</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs min-w-[540px]">
+                  <thead class="text-[var(--muted-foreground)] border-b border-[var(--card-border)]">
+                    <tr>
+                      <th class="py-2 text-start font-semibold">${escapeHtml(u.tools.gpa.colName)}</th>
+                      <th class="py-2 text-center font-semibold w-20">${escapeHtml(u.tools.gpa.colCoeff)}</th>
+                      <th class="py-2 text-center font-semibold w-24">${escapeHtml(u.tools.gpa.colTd)}</th>
+                      <th class="py-2 text-center font-semibold w-24">${escapeHtml(u.tools.gpa.colExam)}</th>
+                      <th class="py-2 text-center font-semibold w-24">${escapeHtml(u.tools.gpa.colAvg)}</th>
+                      <th class="py-2 w-12"></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[var(--card-border)]">
+                    ${state.gpaModules.map((m, idx) => {
+                      const avg = calcModuleAvg(m);
+                      return `
+                        <tr>
+                          <td class="py-2 pe-2"><input data-gpa-field="name" data-gpa-idx="${idx}" type="text" value="${escapeHtml(m.name)}" class="gpa-input w-full px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" /></td>
+                          <td class="py-2 px-1"><input data-gpa-field="coeff" data-gpa-idx="${idx}" type="number" min="1" max="10" step="1" value="${m.coeff}" class="gpa-input w-full text-center px-2 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] tabular-nums" dir="ltr" /></td>
+                          <td class="py-2 px-1"><input data-gpa-field="td" data-gpa-idx="${idx}" type="number" min="0" max="20" step="0.25" value="${m.td}" class="gpa-input w-full text-center px-2 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] tabular-nums" dir="ltr" /></td>
+                          <td class="py-2 px-1"><input data-gpa-field="exam" data-gpa-idx="${idx}" type="number" min="0" max="20" step="0.25" value="${m.exam}" class="gpa-input w-full text-center px-2 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] tabular-nums" dir="ltr" /></td>
+                          <td class="py-2 text-center font-mono font-semibold tabular-nums ${avg >= 10 ? 'text-[var(--success)]' : 'text-[var(--error)]'}" data-gpa-row-avg="${idx}" dir="ltr">${avg.toFixed(2)}</td>
+                          <td class="py-2 text-center"><button type="button" data-gpa-del="${idx}" class="gpa-del-btn text-[var(--muted-foreground)] hover:text-[var(--error)] px-1.5" title="${escapeHtml(u.tools.gpa.remove)}">×</button></td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-2">
+                <button type="button" id="gpa-add-btn" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">+ ${escapeHtml(u.tools.gpa.addModule)}</button>
+                <button type="button" id="gpa-reset-btn" class="px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">${escapeHtml(u.tools.gpa.reset)}</button>
+              </div>
+            </section>
+          `;
+        } else {
+          const quiz = QUIZZES.find(q => q.id === state.activeQuizId) || QUIZZES[0];
+          const curQ = quiz.questions[state.quizIndex];
+          body = `
+            <div class="flex flex-wrap gap-2">
+              ${QUIZZES.map(q => `
+                <button type="button" data-quiz-id="${q.id}" class="quiz-pick-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
+                  q.id === quiz.id
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+                    : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
+                }">${escapeHtml(t(q.title))}</button>
+              `).join('')}
+            </div>
+
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 max-w-2xl space-y-4">
+              ${state.quizFinished ? `
+                <div class="text-center py-6 space-y-3">
+                  <div class="text-sm text-[var(--muted-foreground)]">${escapeHtml(u.tools.quiz.scoreTitle)}</div>
+                  <div class="text-4xl font-bold text-[var(--foreground)] tabular-nums" dir="ltr">${state.quizScore} / ${quiz.questions.length}</div>
+                  <button type="button" id="quiz-retry-btn" class="px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">${escapeHtml(u.tools.quiz.retry)}</button>
+                </div>
+              ` : `
+                <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+                  <span>${escapeHtml(u.tools.quiz.question)} ${state.quizIndex + 1} ${escapeHtml(u.tools.quiz.of)} ${quiz.questions.length}</span>
+                  <span class="font-mono" dir="ltr">${Math.round(((state.quizIndex + (state.quizSelectedOpt !== null ? 1 : 0)) / quiz.questions.length) * 100)}%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
+                  <div class="h-full bg-[var(--primary)] transition-all" style="width:${((state.quizIndex + (state.quizSelectedOpt !== null ? 1 : 0)) / quiz.questions.length) * 100}%"></div>
+                </div>
+                <h2 class="text-base font-bold text-[var(--foreground)] leading-relaxed">${escapeHtml(t(curQ.q))}</h2>
+                <div class="space-y-2">
+                  ${curQ.options.map((opt, idx) => {
+                    let cls = 'bg-[var(--content)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]';
+                    if (state.quizSelectedOpt !== null) {
+                      if (idx === curQ.answer) cls = 'bg-[var(--content)] border-[var(--success)] text-[var(--success)] font-semibold';
+                      else if (idx === state.quizSelectedOpt) cls = 'bg-[var(--content)] border-[var(--error)] text-[var(--error)]';
+                      else cls = 'bg-[var(--content)] border-[var(--card-border)] text-[var(--muted-foreground)] opacity-70';
+                    }
+                    return `<button type="button" data-q-opt="${idx}" ${state.quizSelectedOpt !== null ? 'disabled' : ''} class="quiz-opt-btn w-full text-start px-4 py-2.5 rounded-xl border text-sm transition ${cls}">${escapeHtml(opt)}</button>`;
+                  }).join('')}
+                </div>
+                ${state.quizSelectedOpt !== null ? `
+                  <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-xs leading-relaxed">
+                    <strong class="text-[var(--foreground)]">${escapeHtml(u.tools.quiz.explanation)}:</strong>
+                    <span class="text-[var(--muted-foreground)]"> ${escapeHtml(t(curQ.exp))}</span>
+                  </div>
+                  <div class="flex justify-end">
+                    <button type="button" id="quiz-next-btn" class="px-5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">${escapeHtml(state.quizIndex + 1 < quiz.questions.length ? u.tools.quiz.next : u.tools.quiz.finish)}</button>
+                  </div>
+                ` : ''}
+              `}
+            </section>
+          `;
+        }
+
+        return `
+          <div class="space-y-1">
+            <h1 class="text-2xl font-bold text-[var(--foreground)]">${escapeHtml(u.tools.title)}</h1>
+            <p class="text-sm text-[var(--muted-foreground)]">${escapeHtml(u.tools.subtitle)}</p>
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar border-b border-[var(--border)] pb-3">
+            ${tabs.map(tb => `
+              <button type="button" data-tools-tab="${tb.k}" class="tools-tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs font-semibold transition ${
+                state.toolsTab === tb.k
+                  ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                  : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+              }">${escapeHtml(tb.label)}</button>
+            `).join('')}
+          </div>
+          ${body}
+        `;
+      }
+
+      // --- Modals ---
+      function openCvModal() {
+        const u = UI[state.lang];
+        const body = `
+          <div class="flex items-center gap-4 pb-3 border-b border-[var(--card-border)]">
+            <img src="${DEFAULT_IMG}" alt="" class="w-16 h-16 rounded-xl object-cover border border-[var(--border)] shrink-0" />
+            <div>
+              <div class="text-lg font-bold">${escapeHtml(t(state.profile.name))}</div>
+              <div class="text-xs text-[var(--link)] font-medium">${escapeHtml(t(state.profile.rank))}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(t(state.profile.university))}</div>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <h4 class="text-xs font-bold uppercase text-[var(--muted-foreground)]">${escapeHtml(u.cv.contact)}</h4>
+            <p class="text-xs"><span dir="ltr" class="font-mono">${escapeHtml(state.profile.email)}</span> · ${escapeHtml(t(state.profile.office))} · ${escapeHtml(t(state.profile.officeHours))}</p>
+          </div>
+          <div class="space-y-2">
+            <h4 class="text-xs font-bold uppercase text-[var(--muted-foreground)]">${escapeHtml(u.cv.degrees)} &amp; ${escapeHtml(u.cv.experience)}</h4>
+            <ul class="space-y-1.5 text-xs">
+              ${TIMELINE.map(item => `<li><span class="font-mono text-[var(--link)]" dir="ltr">${item.period}</span> — <strong>${escapeHtml(t(item.title))}</strong>, ${escapeHtml(t(item.place))}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="space-y-2">
+            <h4 class="text-xs font-bold uppercase text-[var(--muted-foreground)]">${escapeHtml(u.cv.publications)}</h4>
+            <ul class="space-y-1.5 text-xs">
+              ${PUBLICATIONS.slice(0, 4).map(p => `<li>[${p.year}] ${escapeHtml(t(p.title))} — <span class="text-[var(--muted-foreground)]">${escapeHtml(t(p.venue))}</span></li>`).join('')}
+            </ul>
+          </div>
+        `;
+        const footer = `<button type="button" id="print-cv-now" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">${escapeHtml(u.cv.printBtn)}</button>`;
+        openModal(u.hero.viewCv, body, footer);
+        const pb = document.getElementById('print-cv-now');
+        if (pb) pb.addEventListener('click', () => {
+          const sheet = document.getElementById('cv-print-sheet');
+          sheet.innerHTML = `<div dir="${state.lang === 'ar' ? 'rtl' : 'ltr'}" style="font-family:system-ui,sans-serif;line-height:1.6;">${body}</div>`;
+          document.body.classList.add('printing-cv');
+          window.print();
+          document.body.classList.remove('printing-cv');
+        });
+      }
+
+      function openCiteModal(pub) {
+        const u = UI[state.lang];
+        const apa = `${pub.authors} (${pub.year}). ${t(pub.title)}. ${t(pub.venue)}. ${pub.doi}`;
+        const bib = `@article{younsi${pub.year}_${pub.id},\n  author = {${pub.authors}},\n  title = {${t(pub.title)}},\n  year = {${pub.year}},\n  note = {${t(pub.venue)}},\n  doi = {${pub.doi}}\n}`;
+        const body = `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-semibold"><span>APA</span><button type="button" id="copy-apa" class="text-[var(--link)] hover:underline">${escapeHtml(u.research.cite)}</button></div>
+            <pre class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-xs whitespace-pre-wrap font-mono" dir="ltr">${escapeHtml(apa)}</pre>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-semibold"><span>BibTeX</span><button type="button" id="copy-bib" class="text-[var(--link)] hover:underline">${escapeHtml(u.research.cite)}</button></div>
+            <pre class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-xs whitespace-pre-wrap font-mono" dir="ltr">${escapeHtml(bib)}</pre>
+          </div>
+        `;
+        openModal(u.research.cite, body, '');
+        document.getElementById('copy-apa').addEventListener('click', () => copyText(apa, u.toasts.citeCopied));
+        document.getElementById('copy-bib').addEventListener('click', () => copyText(bib, u.toasts.citeCopied));
+      }
+
+      function openCustomizeModal() {
+        const u = UI[state.lang].customizeModal;
+        const p = state.profile;
+        const body = `
+          <form id="customize-form" class="space-y-3 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="block"><span class="text-[var(--muted-foreground)]">${escapeHtml(u.nameAr)}</span><input name="nameAr" type="text" value="${escapeHtml(p.name.ar)}" class="mt-1 w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" /></label>
+              <label class="block"><span class="text-[var(--muted-foreground)]">${escapeHtml(u.nameFr)}</span><input name="nameFr" type="text" dir="ltr" value="${escapeHtml(p.name.fr)}" class="mt-1 w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" /></label>
+            </div>
+            <label class="block"><span class="text-[var(--muted-foreground)]">${escapeHtml(u.rankAr)}</span><input name="rankAr" type="text" value="${escapeHtml(p.rank.ar)}" class="mt-1 w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" /></label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="block"><span class="text-[var(--muted-foreground)]">${escapeHtml(u.univAr)}</span><input name="univAr" type="text" value="${escapeHtml(p.university.ar)}" class="mt-1 w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" /></label>
+              <label class="block"><span class="text-[var(--muted-foreground)]">${escapeHtml(u.facultyAr)}</span><input name="facultyAr" type="text" value="${escapeHtml(p.faculty.ar)}" class="mt-1 w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" /></label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="block"><span class="text-[var(--muted-foreground)]">${escapeHtml(u.email)}</span><input name="email" type="email" dir="ltr" value="${escapeHtml(p.email)}" class="mt-1 w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] font-mono" /></label>
+              <label class="block"><span class="text-[var(--muted-foreground)]">${escapeHtml(u.officeAr)}</span><input name="officeAr" type="text" value="${escapeHtml(p.office.ar)}" class="mt-1 w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" /></label>
+            </div>
+            <label class="block"><span class="text-[var(--muted-foreground)]">${escapeHtml(u.hoursAr)}</span><input name="hoursAr" type="text" value="${escapeHtml(p.officeHours.ar)}" class="mt-1 w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" /></label>
+            <label class="block"><span class="text-[var(--muted-foreground)]">${escapeHtml(u.bioAr)}</span><textarea name="bioAr" rows="3" class="mt-1 w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">${escapeHtml(p.bio.ar)}</textarea></label>
+          </form>
+        `;
+        const footer = `
+          <button type="button" id="reset-profile-btn" class="px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">${escapeHtml(u.reset)}</button>
+          <button type="button" id="save-profile-btn" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">${escapeHtml(u.save)}</button>
+        `;
+        openModal(u.title, body, footer, u.subtitle);
+
+        document.getElementById('reset-profile-btn').addEventListener('click', () => {
+          state.profile = JSON.parse(JSON.stringify(DEFAULT_PROFILE));
+          saveJson(STORAGE_KEYS.profile, state.profile);
+          closeModal();
+          renderShell();
+          renderMain();
+          showToast(u.savedToast);
+        });
+        document.getElementById('save-profile-btn').addEventListener('click', () => {
+          const form = document.getElementById('customize-form');
+          const fd = new FormData(form);
+          state.profile.name.ar = fd.get('nameAr') || state.profile.name.ar;
+          state.profile.name.fr = fd.get('nameFr') || state.profile.name.fr;
+          state.profile.name.en = fd.get('nameFr') || state.profile.name.en;
+          state.profile.rank.ar = fd.get('rankAr') || state.profile.rank.ar;
+          state.profile.university.ar = fd.get('univAr') || state.profile.university.ar;
+          state.profile.faculty.ar = fd.get('facultyAr') || state.profile.faculty.ar;
+          state.profile.email = fd.get('email') || state.profile.email;
+          state.profile.office.ar = fd.get('officeAr') || state.profile.office.ar;
+          state.profile.officeHours.ar = fd.get('hoursAr') || state.profile.officeHours.ar;
+          state.profile.bio.ar = fd.get('bioAr') || state.profile.bio.ar;
+          saveJson(STORAGE_KEYS.profile, state.profile);
+          closeModal();
+          renderShell();
+          renderMain();
+          showToast(u.savedToast);
+        });
+      }
+
+      // --- Event Bindings ---
+      function bindMainEvents() {
+        const u = UI[state.lang];
+        document.querySelectorAll('.goto-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.goto)));
+
+        const cvBtn = document.getElementById('btn-view-cv');
+        if (cvBtn) cvBtn.addEventListener('click', openCvModal);
+        const bkGoBtn = document.getElementById('btn-goto-booking');
+        if (bkGoBtn) bkGoBtn.addEventListener('click', () => { state.toolsTab = 'booking'; switchTab('tools'); });
+        const cpBtn = document.getElementById('btn-copy-email');
+        if (cpBtn) cpBtn.addEventListener('click', () => copyText(state.profile.email, u.toasts.emailCopied));
+
+        // Research
+        const pubSearch = document.getElementById('pub-search');
+        if (pubSearch) pubSearch.addEventListener('input', e => {
+          state.pubQuery = e.target.value;
+          const pos = e.target.selectionStart;
+          renderMain();
+          const el = document.getElementById('pub-search');
+          if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (err) {} }
+        });
+        const pubYear = document.getElementById('pub-year');
+        if (pubYear) pubYear.addEventListener('change', e => { state.pubYear = e.target.value; renderMain(); });
+        document.querySelectorAll('.pub-type-btn').forEach(btn => btn.addEventListener('click', () => { state.pubType = btn.dataset.pubType; renderMain(); }));
+        document.querySelectorAll('.pub-abs-btn').forEach(btn => btn.addEventListener('click', () => {
+          const id = btn.dataset.toggleAbs;
+          state.expandedPubs[id] = !state.expandedPubs[id];
+          renderMain();
+        }));
+        document.querySelectorAll('.pub-cite-btn').forEach(btn => btn.addEventListener('click', () => {
+          const pub = PUBLICATIONS.find(p => p.id === btn.dataset.citePub);
+          if (pub) openCiteModal(pub);
+        }));
+
+        // Courses
+        const cLvl = document.getElementById('course-level');
+        if (cLvl) cLvl.addEventListener('change', e => { state.courseLevel = e.target.value; renderMain(); });
+        const cSem = document.getElementById('course-sem');
+        if (cSem) cSem.addEventListener('change', e => { state.courseSem = e.target.value; renderMain(); });
+        document.querySelectorAll('.open-course-btn').forEach(btn => btn.addEventListener('click', () => {
+          state.selectedCourseId = btn.dataset.openCourse;
+          state.courseResTab = 'lectures';
+          renderMain();
+        }));
+        const backBtn = document.getElementById('back-to-courses');
+        if (backBtn) backBtn.addEventListener('click', () => { state.selectedCourseId = null; renderMain(); });
+        document.querySelectorAll('.course-res-tab').forEach(btn => btn.addEventListener('click', () => {
+          state.courseResTab = btn.dataset.resTab;
+          renderMain();
+        }));
+        document.querySelectorAll('.preview-res-btn').forEach(btn => btn.addEventListener('click', () => {
+          const course = COURSES.find(c => c.id === state.selectedCourseId);
+          const res = course && course.resources[state.courseResTab][Number(btn.dataset.resIdx)];
+          if (res) {
+            openModal(
+              t(res.title),
+              `<p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(course.code)} · ${escapeHtml(res.info)}</p><p class="text-sm text-[var(--foreground)] leading-relaxed">${escapeHtml(t(res.outline))}</p><div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">${state.lang === 'ar' ? 'عند رفع الموقع على الاستضافة يمكنك ربط هذا الزر بملف PDF أو رابط Google Drive مباشر.' : state.lang === 'fr' ? 'Une fois hébergé, ce bouton pourra pointer directement vers votre fichier PDF ou Google Drive.' : 'When deployed, link this button directly to your PDF file or Google Drive resource.'}</div>`,
+              '',
+              t(course.title)
+            );
+          }
+        }));
+
+        // Supervision
+        document.querySelectorAll('.sup-tab-btn').forEach(btn => btn.addEventListener('click', () => { state.supTab = btn.dataset.supTab; renderMain(); }));
+        document.querySelectorAll('.sup-level-btn').forEach(btn => btn.addEventListener('click', () => { state.supLevel = btn.dataset.supLevel; renderMain(); }));
+        const archSearch = document.getElementById('archive-search');
+        if (archSearch) archSearch.addEventListener('input', e => {
+          state.archiveQuery = e.target.value;
+          const pos = e.target.selectionStart;
+          renderMain();
+          const el = document.getElementById('archive-search');
+          if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (err) {} }
+        });
+        document.querySelectorAll('.apply-topic-btn').forEach(btn => btn.addEventListener('click', () => {
+          const topic = TOPICS.find(x => x.id === btn.dataset.applyTopic);
+          if (!topic || btn.disabled) return;
+          const f = u.supervision.appForm;
+          openModal(
+            u.supervision.apply,
+            `<form id="sup-app-form" class="space-y-3 text-xs">
+              <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] font-semibold">${escapeHtml(t(topic.title))}</div>
+              <label class="block"><span class="text-[var(--muted-foreground)]">${escapeHtml(f.studentName)}</span><input name="studentName" type="text" required class="mt-1 w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]" /></label>
+              <label class="block"><span class="text-[var(--muted-foreground)]">${escapeHtml(f.studentEmail)}</span><input name="studentEmail" type="email" dir="ltr" required class="mt-1 w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] font-mono" /></label>
+              <label class="block"><span class="text-[var(--muted-foreground)]">${escapeHtml(f.note)}</span><textarea name="note" rows="3" class="mt-1 w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]"></textarea></label>
+            </form>`,
+            `<button type="button" id="submit-sup-app" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">${escapeHtml(f.submit)}</button>`
+          );
+          document.getElementById('submit-sup-app').addEventListener('click', () => {
+            const form = document.getElementById('sup-app-form');
+            const fd = new FormData(form);
+            const nm = (fd.get('studentName') || '').toString().trim();
+            if (!nm) return;
+            state.applications.unshift({
+              topicId: topic.id,
+              topicTitle: t(topic.title),
+              studentName: nm,
+              email: (fd.get('studentEmail') || '').toString().trim(),
+              date: new Date().toISOString().slice(0, 10)
+            });
+            const em = (fd.get('studentEmail') || '').toString().trim();
+            const nt = (fd.get('note') || '').toString().trim();
+            saveJson(STORAGE_KEYS.applications, state.applications);
+            renderMain();
+            showToast(f.success);
+            openModal(
+              f.success,
+              `<p class="text-sm text-[var(--foreground)]">${state.lang === 'ar' ? 'لإرسال طلب الإشراف فعلياً إلى بريد الأستاذ، اضغط على الزر أدناه لفتح رسالة جاهزة:' : state.lang === 'fr' ? 'Pour transmettre votre demande à l’enseignant, cliquez ci-dessous :' : 'To deliver your request to the professor, click below to open a pre-filled email:'}</p>
+               <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-xs space-y-1">
+                 <div><strong>${escapeHtml(f.studentName)}:</strong> ${escapeHtml(nm)}</div>
+                 <div><strong>${escapeHtml(t(topic.title))}</strong></div>
+               </div>`,
+              `<button type="button" id="send-sup-email" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">${state.lang === 'ar' ? 'إرسال الطلب عبر البريد' : state.lang === 'fr' ? 'Envoyer par e-mail' : 'Send via Email'}</button>`
+            );
+            const sse = document.getElementById('send-sup-email');
+            if (sse) sse.addEventListener('click', () => openMailto(
+              `طلب إشراف مذكرة — ${nm}`,
+              [
+                `الموضوع المقترح: ${t(topic.title)}`,
+                `الاسم واللقب: ${nm}`,
+                `البريد الجامعي للطالب: ${em || '-'}`,
+                `ملاحظة الطالب: ${nt || '-'}`
+              ]
+            ));
+          });
+        }));
+
+        // Blog
+        document.querySelectorAll('.blog-cat-btn').forEach(btn => btn.addEventListener('click', () => {
+          state.blogCat = btn.dataset.blogCat;
+          state.blogSavedOnly = false;
+          renderMain();
+        }));
+        const savedTog = document.getElementById('blog-saved-toggle');
+        if (savedTog) savedTog.addEventListener('click', () => { state.blogSavedOnly = !state.blogSavedOnly; renderMain(); });
+        document.querySelectorAll('.save-blog-btn').forEach(btn => btn.addEventListener('click', () => {
+          const id = btn.dataset.saveBlog;
+          const idx = state.bookmarks.indexOf(id);
+          if (idx >= 0) { state.bookmarks.splice(idx, 1); showToast(u.toasts.removedBookmark); }
+          else { state.bookmarks.push(id); showToast(u.toasts.savedBookmark); }
+          saveJson(STORAGE_KEYS.bookmarks, state.bookmarks);
+          renderMain();
+        }));
+        document.querySelectorAll('.read-blog-btn').forEach(btn => btn.addEventListener('click', () => {
+          const p = BLOG_POSTS.find(x => x.id === btn.dataset.readBlog);
+          if (!p) return;
+          const paras = (p.content[state.lang] || p.content.ar).map(line => `<p class="text-sm text-[var(--foreground)] leading-relaxed">${escapeHtml(line)}</p>`).join('');
+          openModal(t(p.title), paras, '', `${t(p.catLabel)} · ${p.date} · ${p.readMin} ${u.blog.minRead}`);
+        }));
+
+        // Tools
+        document.querySelectorAll('.tools-tab-btn').forEach(btn => btn.addEventListener('click', () => { state.toolsTab = btn.dataset.toolsTab; renderMain(); }));
+
+        // Booking
+        document.querySelectorAll('.slot-btn').forEach(btn => btn.addEventListener('click', () => {
+          state.selectedSlotId = btn.dataset.slot;
+          renderMain();
+        }));
+        const bkForm = document.getElementById('booking-form');
+        if (bkForm) bkForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const name = document.getElementById('bk-name').value.trim();
+          if (!state.selectedSlotId || !name) { showToast(u.tools.booking.needSlot); return; }
+          const slotObj = BOOKING_SLOTS.find(s => s.id === state.selectedSlotId);
+          const slotLabel = slotObj ? (t(slotObj.day) + ' ' + slotObj.time) : state.selectedSlotId;
+          const sid = document.getElementById('bk-id').value.trim();
+          const lvl = document.getElementById('bk-level').value;
+          const purpose = document.getElementById('bk-purpose').value;
+          const note = document.getElementById('bk-note').value.trim();
+          state.bookings.push({ slotId: state.selectedSlotId, name, studentId: sid, level: lvl, purpose, note });
+          state.selectedSlotId = null;
+          saveJson(STORAGE_KEYS.bookings, state.bookings);
+          renderMain();
+          showToast(u.toasts.bookingDone);
+          openModal(
+            u.toasts.bookingDone,
+            `<p class="text-sm text-[var(--foreground)]">${state.lang === 'ar' ? 'تم تسجيل الموعد محلياً. لإرساله فعلياً إلى بريد الأستاذ الجامعي اضغط على الزر أدناه:' : state.lang === 'fr' ? 'Rendez-vous enregistré localement. Cliquez ci-dessous pour l’envoyer par e-mail à l’enseignant :' : 'Saved locally. Click below to send this booking request directly to the professor by email:'}</p>
+             <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-xs space-y-1">
+               <div><strong>${escapeHtml(u.tools.booking.name)}:</strong> ${escapeHtml(name)}</div>
+               <div><strong>${escapeHtml(u.tools.booking.selectSlot)}:</strong> ${escapeHtml(slotLabel)}</div>
+               <div><strong>${escapeHtml(u.tools.booking.purpose)}:</strong> ${escapeHtml(purpose)}</div>
+             </div>`,
+            `<button type="button" id="send-bk-email" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">${state.lang === 'ar' ? 'إرسال عبر البريد إلى ' : state.lang === 'fr' ? 'Envoyer par e-mail à ' : 'Email to '}<span dir="ltr">${escapeHtml(state.profile.email)}</span></button>`
+          );
+          const sbe = document.getElementById('send-bk-email');
+          if (sbe) sbe.addEventListener('click', () => openMailto(
+            `طلب موعد مكتبي — ${name} (${slotLabel})`,
+            [
+              `الاسم واللقب: ${name}`,
+              `رقم التسجيل: ${sid || '-'}`,
+              `المستوى: ${lvl}`,
+              `الفترة المطلوبة: ${slotLabel}`,
+              `الغرض: ${purpose}`,
+              `ملاحظة: ${note || '-'}`
+            ]
+          ));
+        });
+        document.querySelectorAll('.cancel-bk-btn').forEach(btn => btn.addEventListener('click', () => {
+          state.bookings = state.bookings.filter(b => b.slotId !== btn.dataset.cancelBooking);
+          saveJson(STORAGE_KEYS.bookings, state.bookings);
+          renderMain();
+          showToast(u.toasts.bookingCanceled);
+        }));
+
+        // GPA Calculator (live DOM update without losing input focus!)
+        const gpaRatioEl = document.getElementById('gpa-ratio');
+        if (gpaRatioEl) gpaRatioEl.addEventListener('change', e => { state.gpaRatio = parseFloat(e.target.value); renderMain(); });
+        document.querySelectorAll('.gpa-input').forEach(inp => inp.addEventListener('input', e => {
+          const idx = Number(e.target.dataset.gpaIdx);
+          const field = e.target.dataset.gpaField;
+          if (!state.gpaModules[idx]) return;
+          state.gpaModules[idx][field] = field === 'name' ? e.target.value : (parseFloat(e.target.value) || 0);
+          saveJson(STORAGE_KEYS.gpaModules, state.gpaModules);
+          // update live numbers
+          let sumW = 0, sumC = 0;
+          state.gpaModules.forEach((m, i) => {
+            const avg = calcModuleAvg(m);
+            const cell = document.querySelector(`[data-gpa-row-avg="${i}"]`);
+            if (cell) {
+              cell.textContent = avg.toFixed(2);
+              cell.className = 'py-2 text-center font-mono font-semibold tabular-nums ' + (avg >= 10 ? 'text-[var(--success)]' : 'text-[var(--error)]');
+            }
+            const c = Math.max(0, parseFloat(m.coeff) || 0);
+            sumW += avg * c; sumC += c;
+          });
+          const gpa = sumC > 0 ? sumW / sumC : 0;
+          const vEl = document.getElementById('gpa-value');
+          if (vEl) vEl.innerHTML = `${gpa.toFixed(2)} <span class="text-base font-medium text-[var(--muted-foreground)]">/ 20</span>`;
+          const cEl = document.getElementById('gpa-coeff');
+          if (cEl) cEl.textContent = sumC;
+          const sEl = document.getElementById('gpa-status');
+          if (sEl) {
+            if (gpa >= 10) { sEl.textContent = u.tools.gpa.statusPass; sEl.className = 'text-xs font-semibold text-[var(--success)]'; }
+            else if (gpa >= 8) { sEl.textContent = u.tools.gpa.statusComp; sEl.className = 'text-xs font-semibold text-[var(--warning)]'; }
+            else { sEl.textContent = u.tools.gpa.statusFail; sEl.className = 'text-xs font-semibold text-[var(--error)]'; }
+          }
+        }));
+        document.querySelectorAll('.gpa-del-btn').forEach(btn => btn.addEventListener('click', () => {
+          state.gpaModules.splice(Number(btn.dataset.gpaDel), 1);
+          saveJson(STORAGE_KEYS.gpaModules, state.gpaModules);
+          renderMain();
+        }));
+        const gpaAdd = document.getElementById('gpa-add-btn');
+        if (gpaAdd) gpaAdd.addEventListener('click', () => {
+          state.gpaModules.push({ name: state.lang === 'ar' ? 'مقياس جديد' : state.lang === 'fr' ? 'Nouveau module' : 'New Module', coeff: 2, td: 10, exam: 10 });
+          saveJson(STORAGE_KEYS.gpaModules, state.gpaModules);
+          renderMain();
+        });
+        const gpaReset = document.getElementById('gpa-reset-btn');
+        if (gpaReset) gpaReset.addEventListener('click', () => {
+          state.gpaModules = DEFAULT_GPA_MODULES.map(x => Object.assign({}, x));
+          saveJson(STORAGE_KEYS.gpaModules, state.gpaModules);
+          renderMain();
+        });
+
+        // Quiz
+        document.querySelectorAll('.quiz-pick-btn').forEach(btn => btn.addEventListener('click', () => {
+          state.activeQuizId = btn.dataset.quizId;
+          state.quizIndex = 0; state.quizScore = 0; state.quizSelectedOpt = null; state.quizFinished = false;
+          renderMain();
+        }));
+        document.querySelectorAll('.quiz-opt-btn').forEach(btn => btn.addEventListener('click', () => {
+          const quiz = QUIZZES.find(q => q.id === state.activeQuizId) || QUIZZES[0];
+          const optIdx = Number(btn.dataset.qOpt);
+          state.quizSelectedOpt = optIdx;
+          if (optIdx === quiz.questions[state.quizIndex].answer) state.quizScore++;
+          renderMain();
+        }));
+        const qNext = document.getElementById('quiz-next-btn');
+        if (qNext) qNext.addEventListener('click', () => {
+          const quiz = QUIZZES.find(q => q.id === state.activeQuizId) || QUIZZES[0];
+          if (state.quizIndex + 1 < quiz.questions.length) {
+            state.quizIndex++;
+            state.quizSelectedOpt = null;
+          } else {
+            state.quizFinished = true;
+          }
+          renderMain();
+        });
+        const qRetry = document.getElementById('quiz-retry-btn');
+        if (qRetry) qRetry.addEventListener('click', () => {
+          state.quizIndex = 0; state.quizScore = 0; state.quizSelectedOpt = null; state.quizFinished = false;
+          renderMain();
+        });
+      }
+
+      // --- Global Init ---
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.lang = btn.dataset.lang;
+          saveJson(STORAGE_KEYS.lang, state.lang);
+          renderShell();
+          renderMain();
+        });
+      });
+      document.getElementById('brand-btn').addEventListener('click', () => switchTab('home'));
+      document.getElementById('open-customize-btn').addEventListener('click', openCustomizeModal);
+      document.getElementById('banner-customize-btn').addEventListener('click', openCustomizeModal);
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('modal-backdrop').addEventListener('click', e => {
+        if (e.target.id === 'modal-backdrop') closeModal();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      renderShell();
+      renderMain();
+    })();
+  </script>
+</body>
+</html>
